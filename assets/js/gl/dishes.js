@@ -98,7 +98,7 @@ export function pinchoChalutier(mats, { seed = 21 } = {}) {
 
 /**
  * Le Pêcheur : thon effiloché, mayo, persil, oignon rouge, citron, paprika.
- * Avec { flag: true }, pic droit et drapeau TÒPAS (hero).
+ * Avec { flag: true }, pic droit et drapeau PepperBee (hero).
  */
 export function pinchoPecheur(mats, { seed = 31, flag = false, lite = false } = {}) {
 	const group = new THREE.Group();

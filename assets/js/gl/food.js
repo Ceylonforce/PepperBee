@@ -1074,7 +1074,7 @@ export function knotPick(mats, length = 2.1) {
 	return g;
 }
 
-/** Pic droit avec drapeau « TÒPAS » qui flotte. Retourne { group, flag, wave(t) }. */
+/** Pic droit avec drapeau « PepperBee » qui flotte. Retourne { group, flag, wave(t) }. */
 export function flagPick(mats, length = 2.5) {
 	const g = new THREE.Group();
 	const shaft = new THREE.CylinderGeometry(0.022, 0.014, length, 12);

@@ -80,7 +80,7 @@ function frame(camera, w, h, shift = 0, lift = 0) {
 }
 
 /* ===========================================================================
-   HERO — pincho « Le Suisse » au drapeau TÒPAS + ingrédients en orbite
+   HERO — pincho « Le Suisse » au drapeau PepperBee + ingrédients en orbite
    ======================================================================== */
 export function hero(kit, state) {
 	const { mats } = kit;
