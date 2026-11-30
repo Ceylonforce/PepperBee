@@ -1915,7 +1915,7 @@ mark {
   padding: 8px 14px;
   border-radius: 16px 16px 4px 16px;
   background: var(--jaune);
-  color: var(--rouge);
+  color: var(--ink);
   font: 800 clamp(16px, 1.2vw + 6px, 22px)/1 var(--f-title);
   font-stretch: 125%;
   white-space: nowrap;
@@ -1985,7 +1985,7 @@ mark {
 .vmap__credit {
   margin-top: 10px;
   font: 600 11px/1.3 var(--f-text);
-  color: rgba(239, 239, 227, .75);
+  color: rgba(255, 244, 223, .75);
 }
 .no-js .vmap__poi, .reduced .vmap__poi {
   transform: translate(-50%, -50%) scale(1);
@@ -2007,7 +2007,7 @@ mark {
   background: var(--creme);
   display: grid;
   place-items: center;
-  box-shadow: 0 20px 40px -20px rgba(10, 40, 42, .7);
+  box-shadow: 0 20px 40px -20px rgba(42, 12, 2, .7);
   transform: translateZ(60px);
 }
 .visit-ring {
@@ -2120,7 +2120,7 @@ mark {
   padding: 22px 28px;
   border-radius: 28px;
   background: var(--creme);
-  color: var(--rouge);
+  color: var(--ink);
   text-decoration-line: none;
   max-width: 640px;
 }
@@ -2175,10 +2175,10 @@ mark {
   justify-content: space-between;
   gap: 18px 30px;
   padding-top: 22px;
-  border-top: 2px solid rgba(239, 239, 227, .35);
+  border-top: 2px solid rgba(255, 244, 223, .35);
 }
 .s-end__logo {
-  width: clamp(110px, 10vw, 150px);
+  width: clamp(92px, 8vw, 128px);
   height: auto;
 }
 .s-end__links {
@@ -2244,7 +2244,7 @@ mark {
   top: -26px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: var(--orange-rouge);
+  background: var(--bleu);
   color: var(--creme);
   font: 800 12px/1 var(--f-title);
   font-stretch: 125%;
@@ -2288,9 +2288,9 @@ mark {
   padding: 10px 14px;
   border-radius: 14px 14px 14px 4px;
   background: var(--creme);
-  color: var(--rouge);
+  color: var(--ink);
   font: 600 14px/1.3 var(--f-text);
-  box-shadow: 0 14px 30px -14px rgba(40, 6, 10, .6);
+  box-shadow: 0 14px 30px -14px rgba(48, 14, 2, .6);
   opacity: 0%;
   transform: translateY(8px) scale(.92);
   transform-origin: 0 100%;
@@ -2346,11 +2346,11 @@ mark {
     --topbar-h: 68px;
   }
   .topbar__logo {
-    width: 76px;
+    width: 52px;
   }
   .s-hero__title {
-    top: 33%;
-    width: 94vw;
+    top: 34%;
+    width: min(68vw, 300px);
   }
   .s-hero__kicker {
     gap: 12px;
@@ -2646,7 +2646,7 @@ mark {
     margin-top: 18px;
   }
   .s-end__logo {
-    width: 112px;
+    width: 96px;
   }
   .s-end__links {
     justify-content: center;
@@ -2655,7 +2655,7 @@ mark {
   }
   .s-end__links a {
     padding: 9px 16px;
-    border: 1.5px solid rgba(239, 239, 227, .4);
+    border: 1.5px solid rgba(255, 244, 223, .4);
     border-radius: 999px;
   }
   .s-end__links span {
