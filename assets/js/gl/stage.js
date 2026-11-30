@@ -12,8 +12,8 @@
  */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { createMaterials } from 'emg-topas/gl/food';
-import * as S from 'emg-topas/gl/scenes';
+import { createMaterials } from 'pepperbee/gl/food';
+import * as S from 'pepperbee/gl/scenes';
 
 export async function createStage(state, data) {
 	const mobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;

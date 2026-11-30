@@ -1,6 +1,6 @@
-# Tòpas static site
+# PepperBee
 
-A static copy of the single-page Tòpas site at https://bar-topas.ch/. The entry point is `index.html`. Images, fonts, scripts, and animation libraries are served locally from `assets/`. SVGs whose markup is used by the page styles or animations are embedded in the HTML.
+Static single-page website for PepperBee (`index.html`), with all images, fonts, styles, scripts, and vendor libraries bundled locally under `assets/`.
 
 ## Preview
 
@@ -8,6 +8,6 @@ With Node.js installed, double-click `start.cmd` on Windows or run `npm start` f
 
 ## Style changes
 
-Edit `assets/css/main.source.css`. Run `npm ci` and `npm run build:css` to regenerate `assets/css/main.css`. Tailwind applies layout and typography utilities within the original selectors. The generated stylesheet ships with the preview, so installing packages is only required to rebuild it.
+Edit `assets/css/main.source.css`. Run `npm ci` and `npm run build:css` to regenerate `assets/css/main.css`. Tailwind applies layout and typography utilities within the existing selectors. The compiled stylesheet ships in the repository, so installing packages is only required when rebuilding it.
 
-For static hosting, publish `index.html` and `assets/`. The original business links still open their external destinations. Production tracking and site verification tags were removed from the copy.
+For static hosting, deploy `index.html` and `assets/`.

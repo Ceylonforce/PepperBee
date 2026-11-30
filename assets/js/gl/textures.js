@@ -3,7 +3,7 @@
  * pour la 3D, sauf le logo du drapeau.
  */
 import * as THREE from 'three';
-import { fbm, noise3, rng, smoothstep } from 'emg-topas/gl/noise';
+import { fbm, noise3, rng, smoothstep } from 'pepperbee/gl/noise';
 
 function canvas(w, h) {
 	const c = document.createElement('canvas');

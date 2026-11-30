@@ -4,9 +4,9 @@
  * Les valeurs de scroll arrivent par l'objet partagé `state` (écrit par GSAP).
  */
 import * as THREE from 'three';
-import * as F from 'emg-topas/gl/food';
-import * as D from 'emg-topas/gl/dishes';
-import { clamp, lerp, range, rng } from 'emg-topas/gl/noise';
+import * as F from 'pepperbee/gl/food';
+import * as D from 'pepperbee/gl/dishes';
+import { clamp, lerp, range, rng } from 'pepperbee/gl/noise';
 
 const easeOutBack = (t, s = 1.7) => 1 + (s + 1) * (t - 1) ** 3 + s * (t - 1) ** 2;
 const easeOutCubic = (t) => 1 - (1 - t) ** 3;

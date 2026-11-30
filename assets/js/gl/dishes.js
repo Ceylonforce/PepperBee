@@ -3,8 +3,8 @@
  * Chaque pincho a son origine au centre de la tranche de pain.
  */
 import * as THREE from 'three';
-import * as F from 'emg-topas/gl/food';
-import { rng, smoothstep } from 'emg-topas/gl/noise';
+import * as F from 'pepperbee/gl/food';
+import { rng, smoothstep } from 'pepperbee/gl/noise';
 
 const TOP = F.BREAD.top + 0.035; // dessus de la mie
 

@@ -5,8 +5,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { fbm, noise3, rng, smoothstep, lerp } from 'emg-topas/gl/noise';
-import * as T from 'emg-topas/gl/textures';
+import { fbm, noise3, rng, smoothstep, lerp } from 'pepperbee/gl/noise';
+import * as T from 'pepperbee/gl/textures';
 
 const C = (h) => new THREE.Color(h);
 

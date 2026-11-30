@@ -96,7 +96,7 @@ export function initStatus(data) {
 				const open = cd.querySelector('.countdown__open');
 				if (open) open.hidden = false;
 			}
-			setText(cd.querySelector('[data-open-k]'), s.k || '¡Tòpas!');
+			setText(cd.querySelector('[data-open-k]'), s.k || 'PepperBee');
 			setText(cd.querySelector('[data-open-text]'), s.sub || cd.dataset.summary || '');
 		}
 	};

@@ -1,26 +1,25 @@
 /**
- * Tòpas — point d'entrée.
+ * PepperBee — point d'entrée.
  *
  * Ordre : statut/horaires (toujours) → smooth scroll → intro (pendant que la 3D
  * se prépare) → animations des sections. La 3D n'est jamais abandonnée : si elle
  * n'est pas prête à la fin de l'intro, elle apparaît en fondu dès qu'elle l'est.
  * En mouvement réduit, la 3D est affichée mais immobile (pas d'animations au scroll).
  */
-import { initStatus } from 'emg-topas/status';
-import { setupScroll } from 'emg-topas/scroll';
-import { loadIntro, revealIntro } from 'emg-topas/intro';
-import { initSections } from 'emg-topas/sections';
-import { initCursor } from 'emg-topas/cursor';
-import { preloadAll } from 'emg-topas/preload';
-import { initCredit } from 'emg-topas/credit';
-import { initMap } from 'emg-topas/vmap';
+import { initStatus } from 'pepperbee/status';
+import { setupScroll } from 'pepperbee/scroll';
+import { loadIntro, revealIntro } from 'pepperbee/intro';
+import { initSections } from 'pepperbee/sections';
+import { initCursor } from 'pepperbee/cursor';
+import { preloadAll } from 'pepperbee/preload';
+import { initMap } from 'pepperbee/vmap';
 
 const root = document.documentElement;
-const data = JSON.parse(document.getElementById('emg-topas-data')?.textContent || '{}');
+const data = JSON.parse(document.getElementById('pepperbee-data')?.textContent || '{}');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** État partagé entre les animations GSAP (écriture) et la 3D (lecture). */
-const state = (window.__topas = {
+const state = (window.__pepperbee = {
 	reduced,
 	hero: { p: 0, mx: 0, my: 0, enter: 0 },
 	build: { p: 0 },
@@ -40,11 +39,11 @@ function webgl() {
 /** Lance la 3D ; réessaie une fois en cas d'échec réseau ponctuel. */
 function loadGL() {
 	if (data.no3d || !webgl()) return Promise.resolve(null);
-	const attempt = () => import('emg-topas/gl/stage').then((m) => m.createStage(state, data));
+	const attempt = () => import('pepperbee/gl/stage').then((m) => m.createStage(state, data));
 	return attempt()
 		.catch(() => new Promise((r) => setTimeout(r, 1200)).then(attempt))
 		.catch((e) => {
-			console.error('[Tòpas] 3D indisponible :', e);
+			console.error('[PepperBee] 3D indisponible :', e);
 			return null;
 		});
 }
@@ -67,7 +66,6 @@ const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnim
 
 async function boot() {
 	initStatus(data);
-	initCredit();
 
 	const { gsap, ScrollTrigger, SplitText, CustomEase } = window;
 	if (reduced || !gsap || !ScrollTrigger) {
@@ -83,7 +81,7 @@ async function boot() {
 	gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
 	// Mobile : la barre d'adresse qui apparaît/disparaît ne doit pas recalculer les pins (sauts).
 	ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' });
-	CustomEase.create('topas', 'M0,0 C0.2,0.8 0.2,1 1,1');
+	CustomEase.create('pepperbee', 'M0,0 C0.2,0.8 0.2,1 1,1');
 
 	const lenis = setupScroll();
 	lenis.stop();
