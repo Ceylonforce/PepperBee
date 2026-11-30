@@ -37,15 +37,16 @@
   font-display: swap;
 }
 :root {
-  --rouge: #B21236;
-  --creme: #EFEFE3;
-  --creme-fond: #EDEAE0;
-  --jaune: #FEB914;
-  --orange: #FE8826;
-  --orange-rouge: #F03812;
-  --bleu: #2C9FA2;
-  --bordeaux: #7C1820;
-  --brun: #60150D;
+  --rouge: #EA4D00;
+  --ink: #8C2300;
+  --creme: #FFF4DF;
+  --creme-fond: #FCEBC9;
+  --jaune: #FBD168;
+  --orange: #FB5C01;
+  --orange-rouge: #D93B00;
+  --bleu: #5E1D06;
+  --bordeaux: #7A2204;
+  --brun: #421404;
   --f-title: "Archivo", "Arial Black", system-ui, sans-serif;
   --f-cond: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --f-text: "Source Sans 3", Arial, system-ui, sans-serif;
@@ -111,7 +112,7 @@ mark {
 }
 ::selection {
   background: var(--jaune);
-  color: var(--rouge);
+  color: var(--ink);
 }
 :focus-visible {
   outline: 3px solid var(--jaune);
@@ -137,7 +138,7 @@ mark {
   padding: 10px 16px;
   border-radius: 999px;
   background: var(--jaune);
-  color: var(--rouge);
+  color: var(--ink);
   font: 800 14px/1 var(--f-title);
   font-stretch: 125%;
   text-transform: uppercase;
@@ -207,7 +208,7 @@ mark {
 }
 .btn {
   --bg: var(--creme);
-  --fg: var(--rouge);
+  --fg: var(--ink);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -239,7 +240,7 @@ mark {
   transform: none;
 }
 .btn:hover, .btn:focus-visible {
-  color: var(--rouge);
+  color: var(--ink);
 }
 .btn--line {
   --bg: transparent;
@@ -290,7 +291,8 @@ mark {
     visibility: hidden;
   }
 }
-.js .intro__svg path {
+.js .intro__svg path,
+.js .intro__img {
   opacity: 0;
 }
 .intro__panels {
@@ -304,7 +306,7 @@ mark {
 }
 .intro__logo {
   position: relative;
-  width: min(72vw, 760px);
+  width: min(56vw, 340px, 46vh);
   color: var(--creme);
 }
 .intro__svg {
@@ -314,6 +316,11 @@ mark {
 }
 .intro__svg path {
   fill: var(--creme);
+}
+.intro__img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 48px rgba(66, 20, 4, .4));
 }
 .intro__wait {
   position: absolute;
