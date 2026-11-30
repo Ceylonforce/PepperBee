@@ -43,7 +43,7 @@ function loadGL() {
 	return attempt()
 		.catch(() => new Promise((r) => setTimeout(r, 1200)).then(attempt))
 		.catch((e) => {
-			console.error('[PepperBee] 3D indisponible :', e);
+			console.error('[PepperBee] 3D unavailable:', e);
 			return null;
 		});
 }

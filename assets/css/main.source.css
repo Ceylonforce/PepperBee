@@ -770,6 +770,24 @@ mark { background: none; color: inherit; }
 	width: min(70%, 360px);
 	transform: rotate(-6deg);
 }
+.sign-text {
+	display: block;
+	font-family: var(--f-title);
+	font-weight: 800;
+	font-style: italic;
+	letter-spacing: -0.02em;
+	line-height: 0.95;
+}
+.sign-text--def { font-size: clamp(22px, 2.4vw, 34px); color: var(--orange-rouge); text-align: right; }
+.sign-text--amigos { font-size: clamp(34px, 6vw, 92px); color: var(--ink); text-transform: uppercase; line-height: 0.92; }
+.sign-text--hours { font-size: clamp(26px, 3.8vw, 54px); color: var(--orange-rouge); }
+.dish-wordmark {
+	display: block;
+	font: 800 clamp(30px, 4.2vw, 64px)/.92 var(--f-title);
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
+	color: var(--creme);
+}
 
 .s-def__photo {
 	@apply absolute;
@@ -958,6 +976,14 @@ mark { background: none; color: inherit; }
 	bottom: 6%;
 }
 .card__title img { width: 100%; filter: drop-shadow(0 4px 18px rgba(48, 14, 2, .35)); }
+.card__wordmark {
+	display: block;
+	font: 800 clamp(24px, 3vw, 48px)/.92 var(--f-title);
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
+	color: var(--creme);
+	text-shadow: 0 4px 18px rgba(48, 14, 2, .55);
+}
 .card__num {
 	@apply absolute;
 	top: -.6em;
@@ -996,10 +1022,21 @@ mark { background: none; color: inherit; }
 .s-names__rows { display: grid; gap: clamp(18px, 2.4vw, 40px); transform: rotate(-4deg); }
 .names-row { overflow: hidden; }
 .names-row__track { display: flex; width: max-content; gap: clamp(30px, 4vw, 80px); will-change: transform; }
-.names-row__item { flex: none; height: clamp(54px, 8vw, 140px); }
+.names-row__item {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	font: 800 clamp(40px, 6.2vw, 108px)/1 var(--f-title);
+	text-transform: uppercase;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	color: var(--creme);
+}
 .names-row__item img { height: 100%; width: auto; max-width: none; }
-.names-row:nth-child(2) .names-row__item:nth-child(odd) img { opacity: .55; }
-.names-row:nth-child(1) .names-row__item:nth-child(even) img { opacity: .55; }
+.names-row:nth-child(2) .names-row__item:nth-child(odd) img,
+.names-row:nth-child(2) .names-row__item:nth-child(odd) { opacity: .55; }
+.names-row:nth-child(1) .names-row__item:nth-child(even) img,
+.names-row:nth-child(1) .names-row__item:nth-child(even) { opacity: .55; }
 .s-names__cta {
 	margin-top: clamp(50px, 7vw, 110px);
 	padding: 0 var(--gutter);
@@ -1687,7 +1724,7 @@ mark { background: none; color: inherit; }
 	.card__num { font-size: 34px; }
 
 	/* Noms */
-	.names-row__item { height: 15vw; }
+	.names-row__item { font-size: 10vw; }
 
 	/* Amigos : cadre plus haut pour remplir l'écran pendant l'épinglage */
 	.duo__frame { aspect-ratio: 4 / 5; }

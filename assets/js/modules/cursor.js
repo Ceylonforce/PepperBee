@@ -24,7 +24,7 @@ export function initCursor() {
 		document.addEventListener('pointerover', (e) => {
 			const t = e.target.closest('a, button, [data-cursor-text]');
 			cursor.classList.toggle('is-hover', !!t);
-			if (label) label.textContent = t ? t.dataset.cursorText || '¡Vamos!' : '';
+			if (label) label.textContent = t ? t.dataset.cursorText || 'Let’s go!' : '';
 		});
 	}
 

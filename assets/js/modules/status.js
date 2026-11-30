@@ -2,9 +2,9 @@
  * Statut d'ouverture en direct (fuseau Europe/Zurich), compte à rebours
  * jusqu'au lancement et mise en évidence du jour dans les horaires.
  */
-const DAYS = ['', 'LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
-const DAYS_LONG = ['', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
-const h = (s) => s.replace(':', 'H');
+const DAYS = ['', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+const DAYS_LONG = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const h = (s) => s;
 const toMin = (s) => {
 	const [a, b] = s.split(':').map(Number);
 	return a * 60 + b;
@@ -31,30 +31,30 @@ function compute(data) {
 	const before = launch && Date.now() < launch;
 
 	if (before) {
-		const parts = new Intl.DateTimeFormat('fr-CH', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: data.tz }).formatToParts(new Date(launch));
+		const parts = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: data.tz }).formatToParts(new Date(launch));
 		const get = (t) => parts.find((p) => p.type === t)?.value;
-		const date = `${get('day')}.${get('month')}`;
-		const time = `${get('hour')}H${get('minute')}`;
+		const date = `${get('day')}/${get('month')}`;
+		const time = `${get('hour')}:${get('minute')}`;
 		const narrow = innerWidth < 520;
-		return { open: false, today: day, text: narrow ? `¡Abrimos! ${date}` : `¡Abrimos! le ${date} dès ${time}`, k: '', sub: '' };
+		return { open: false, today: day, text: narrow ? `Opening ${date}` : `Opening ${date} from ${time}`, k: '', sub: '' };
 	}
 
-	// Après le lancement : statut permanent, calculé d'après les horaires.
+	// After launch: live status computed from opening hours.
 	const today = hours[day];
 	if (today) {
 		const [o, c] = today;
 		if (min >= toMin(o) && min < toMin(c)) {
-			return { open: true, today: day, text: `¡Abierto! jusqu’à ${h(c)}`, k: '¡Abierto!', sub: `jusqu’à ${h(c)} ce soir` };
+			return { open: true, today: day, text: `Open now until ${h(c)}`, k: 'Open now!', sub: `until ${h(c)} tonight` };
 		}
 		if (min < toMin(o)) {
-			return { open: false, today: day, text: `Ce soir dès ${h(o)}`, k: '¡Hoy!', sub: `ce soir dès ${h(o)}` };
+			return { open: false, today: day, text: `Tonight from ${h(o)}`, k: 'Today!', sub: `tonight from ${h(o)}` };
 		}
 	}
 	for (let i = 1; i <= 7; i++) {
 		const d = ((day - 1 + i) % 7) + 1;
 		if (hours[d]) {
-			const label = i === 1 ? 'Demain' : DAYS_LONG[d].charAt(0).toUpperCase() + DAYS_LONG[d].slice(1);
-			return { open: false, today: day, text: `${i === 1 ? 'Demain' : DAYS[d]} dès ${h(hours[d][0])}`, k: '¡Hasta pronto!', sub: `${label} dès ${h(hours[d][0])}` };
+			const label = i === 1 ? 'Tomorrow' : DAYS_LONG[d];
+			return { open: false, today: day, text: `${i === 1 ? 'Tomorrow' : DAYS[d]} from ${h(hours[d][0])}`, k: 'See you soon!', sub: `${label} from ${h(hours[d][0])}` };
 		}
 	}
 	return { open: false, today: day, text: '', k: '', sub: '' };
