@@ -47,7 +47,7 @@ export function initSections(state, lenis) {
 		el.addEventListener('pointermove', (e) => {
 			const ch = e.target.closest('.split-char');
 			if (!ch || gsap.isTweening(ch)) return;
-			gsap.fromTo(ch, { y: 0, scaleY: 1 }, { y: '-0.22em', scaleY: 1.12, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out', transformOrigin: '50% 100%', color: '#FEB914', clearProps: 'color' });
+			gsap.fromTo(ch, { y: 0, scaleY: 1 }, { y: '-0.22em', scaleY: 1.12, duration: 0.22, yoyo: true, repeat: 1, ease: 'power2.out', transformOrigin: '50% 100%', color: '#FBD168', clearProps: 'color' });
 		});
 	});
 

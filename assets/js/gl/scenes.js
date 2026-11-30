@@ -20,7 +20,7 @@ const easeOutBounce = (x) => {
 	return n1 * (x -= 2.625 / d1) * x + 0.984375;
 };
 
-function lights(scene, env, { key = '#FFE0B5', keyI = 2.6, rim = '#FFF6EA', rimI = 2.2, bounce = '#7A1022', envI = 0.6, shadow = 0, mapSize = 1024, keyPos = [3.5, 6, 5] } = {}) {
+function lights(scene, env, { key = '#FFE0B5', keyI = 2.6, rim = '#FFF6EA', rimI = 2.2, bounce = '#9E3204', envI = 0.6, shadow = 0, mapSize = 1024, keyPos = [3.5, 6, 5] } = {}) {
 	scene.environment = env;
 	scene.environmentIntensity = envI;
 	const k = new THREE.DirectionalLight(key, keyI);
@@ -263,7 +263,7 @@ export function hero(kit, state) {
 export function build(kit, state) {
 	const { mats } = kit;
 	const scene = new THREE.Scene();
-	const key = lights(scene, kit.env, { bounce: '#1E5F61', keyI: 3.2, envI: 0.55, keyPos: [4.6, 6.2, 2.8], shadow: 2.7, mapSize: kit.mobile ? 768 : 1024 });
+	const key = lights(scene, kit.env, { bounce: '#6E260A', keyI: 3.2, envI: 0.55, keyPos: [4.6, 6.2, 2.8], shadow: 2.7, mapSize: kit.mobile ? 768 : 1024 });
 	const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
 
 	const board = F.slateBoard(mats, 4.4, 1.6);

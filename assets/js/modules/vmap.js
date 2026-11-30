@@ -49,13 +49,13 @@ function pointAt(it, L) {
 // rivière bleue, bâtiments au trait fin.
 function style(ctx, it) {
 	if (it.kind === 'water') {
-		ctx.strokeStyle = 'rgba(44, 159, 162, .9)';
+		ctx.strokeStyle = 'rgba(217, 130, 43, .75)';
 		ctx.lineWidth = it.w;
 	} else if (it.kind === 'road') {
-		ctx.strokeStyle = it.faint ? 'rgba(124, 24, 32, .35)' : it.w >= 6 ? '#B21236' : 'rgba(124, 24, 32, .82)';
+		ctx.strokeStyle = it.faint ? 'rgba(140, 35, 0, .32)' : it.w >= 6 ? '#EA4D00' : 'rgba(140, 35, 0, .78)';
 		ctx.lineWidth = it.w;
 	} else {
-		ctx.strokeStyle = 'rgba(124, 24, 32, .7)';
+		ctx.strokeStyle = 'rgba(140, 35, 0, .65)';
 		ctx.lineWidth = 2;
 	}
 }
@@ -78,7 +78,7 @@ function fill(ctx, it) {
 	ctx.moveTo(it.p[0], it.p[1]);
 	for (let i = 2; i < it.p.length; i += 2) ctx.lineTo(it.p[i], it.p[i + 1]);
 	ctx.closePath();
-	ctx.fillStyle = 'rgba(254, 185, 20, .28)';
+	ctx.fillStyle = 'rgba(251, 209, 104, .38)';
 	ctx.fill();
 }
 

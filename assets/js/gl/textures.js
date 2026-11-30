@@ -441,26 +441,29 @@ export function wood() {
 	return { map: tex(col, { repeat: true }), bump: tex(bmp, { srgb: false, repeat: true }) };
 }
 
-/** Drapeau « TÒPAS » : fond rouge, logo crème (fichier officiel). */
+/** Drapeau « PEPPERBEE » : fond orange, logo rond. */
 export async function flag(logoUrl) {
 	const c = canvas(1024, 640);
 	const ctx = c.getContext('2d');
-	ctx.fillStyle = '#B21236';
+	ctx.fillStyle = '#FB5C01';
 	ctx.fillRect(0, 0, 1024, 640);
 	try {
 		const img = new Image();
 		img.decoding = 'async';
 		img.src = logoUrl;
 		await img.decode();
-		const w = 760;
-		const h = (w * img.naturalHeight) / img.naturalWidth || 345;
+		const maxW = 760;
+		const maxH = 540;
+		const scale = Math.min(maxW / (img.naturalWidth || maxW), maxH / (img.naturalHeight || maxH));
+		const w = (img.naturalWidth || maxW) * scale;
+		const h = (img.naturalHeight || maxH) * scale;
 		ctx.drawImage(img, (1024 - w) / 2, (640 - h) / 2, w, h);
 	} catch (e) {
-		ctx.fillStyle = '#EFEFE3';
-		ctx.font = '900 240px Archivo, Arial Black, sans-serif';
+		ctx.fillStyle = '#FCEBC9';
+		ctx.font = '900 130px Archivo, Arial Black, sans-serif';
 		ctx.textAlign = 'center';
 		ctx.textBaseline = 'middle';
-		ctx.fillText('TÒPAS', 512, 330);
+		ctx.fillText('PEPPERBEE', 512, 330);
 	}
 	const t = tex(c);
 	t.anisotropy = 8;
