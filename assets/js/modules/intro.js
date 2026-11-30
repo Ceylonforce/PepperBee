@@ -4,7 +4,7 @@
  * 1. Préchargement : pincho qui rebondit, messages décalés et barre de progression,
  *    animés uniquement en CSS (GPU) — fluides même pendant que le JS charge la 3D,
  *    compile les shaders et décode les images.
- * 2. Tout est prêt (le navigateur est libre) : le logo TÒPAS tombe lettre par lettre,
+ * 2. Tout est prêt (le navigateur est libre) : le logo PepperBee tombe lettre par lettre,
  *    puis « ¡Listo! ¡Vamos! ».
  * 3. revealIntro : le rideau s'ouvre sur le hero.
  */
