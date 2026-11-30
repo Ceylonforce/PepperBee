@@ -54,14 +54,25 @@ export async function loadIntro({ glReady, images, onImages }) {
 
 	if (intro) {
 		intro.classList.add('is-ready');
-		const L = letters(intro.querySelector('svg'));
-		gsap.set(L.letters, { yPercent: -160, rotation: 'random(-25, 25)', opacity: 1, transformOrigin: '50% 100%' });
-		gsap.set(L.accent, { yPercent: -400, opacity: 0 });
-		await new Promise((r) => {
-			gsap.timeline({ onComplete: r })
-				.to(L.letters, { yPercent: 0, rotation: 0, duration: 0.9, stagger: 0.07, ease: 'bounce.out' })
-				.to(L.accent, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'back.out(3)' }, '-=0.25');
-		});
+		const logo = intro.querySelector('.intro__img') || intro.querySelector('.intro__svg');
+		if (logo?.tagName.toLowerCase() === 'svg' && logo.querySelectorAll('path').length) {
+			const L = letters(logo);
+			gsap.set(L.letters, { yPercent: -160, rotation: 'random(-25, 25)', opacity: 1, transformOrigin: '50% 100%' });
+			gsap.set(L.accent, { yPercent: -400, opacity: 0 });
+			await new Promise((r) => {
+				gsap.timeline({ onComplete: r })
+					.to(L.letters, { yPercent: 0, rotation: 0, duration: 0.9, stagger: 0.07, ease: 'bounce.out' })
+					.to(L.accent, { yPercent: 0, opacity: 1, duration: 0.7, ease: 'back.out(3)' }, '-=0.25');
+			});
+		} else if (logo) {
+			await new Promise((r) => {
+				gsap.fromTo(
+					logo,
+					{ yPercent: -120, scale: 0.55, rotation: -18, opacity: 0 },
+					{ yPercent: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.95, ease: 'back.out(1.7)', onComplete: r }
+				);
+			});
+		}
 		intro.classList.add('is-done');
 		await wait(800);
 	}
@@ -83,9 +94,13 @@ export function revealIntro(state) {
 			.set(intro, { display: 'none' });
 	}
 	if (heroLogo) {
-		const H = letters(heroLogo);
-		tl.from(H.letters, { yPercent: 120, rotation: (k) => (k % 2 ? 12 : -12), duration: 1.3, stagger: 0.06, ease: 'back.out(1.6)' }, 0.55)
-			.from(H.accent, { yPercent: -300, opacity: 0, duration: 0.9, ease: 'bounce.out' }, 0.95);
+		if (heroLogo.tagName.toLowerCase() === 'svg' && heroLogo.querySelectorAll('path').length) {
+			const H = letters(heroLogo);
+			tl.from(H.letters, { yPercent: 120, rotation: (k) => (k % 2 ? 12 : -12), duration: 1.3, stagger: 0.06, ease: 'back.out(1.6)' }, 0.55)
+				.from(H.accent, { yPercent: -300, opacity: 0, duration: 0.9, ease: 'bounce.out' }, 0.95);
+		} else {
+			tl.from(heroLogo, { yPercent: 35, scale: 0.72, rotation: -12, opacity: 0, duration: 1.25, ease: 'back.out(1.6)' }, 0.55);
+		}
 	}
 	tl.to(state.hero, { enter: 1, duration: 1.8, ease: 'power2.out' }, 0.7)
 		.from('.s-hero__kicker > *', { y: -30, opacity: 0, stagger: 0.08, duration: 0.9 }, 0.9)
