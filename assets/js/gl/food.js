@@ -91,7 +91,7 @@ export async function createMaterials(data) {
 		foam: phys({ color: C('#FFF8EA'), roughness: 0.7, sheen: 1, sheenRoughness: 0.5, sheenColor: C('#FFFFFF') }),
 		bubble: new THREE.MeshBasicMaterial({ color: C('#FFF3CF'), transparent: true, opacity: 0.7 }),
 		wine: phys({ color: C('#7E0B26'), roughness: 0.06, clearcoat: 0.6, clearcoatRoughness: 0.04, envMapIntensity: 0.55, emissive: C('#4A0414'), emissiveIntensity: 0.7 }),
-		spark: new THREE.MeshBasicMaterial({ color: C('#EFEFE3') }),
+		spark: new THREE.MeshBasicMaterial({ color: C('#FFF4DF') }),
 		shadow: new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }),
 	};
 }
