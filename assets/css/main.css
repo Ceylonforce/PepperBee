@@ -758,7 +758,7 @@ mark {
   animation: spin 18s linear infinite;
 }
 .stamp text {
-  font: 800 15.5px/1 var(--f-title);
+  font: 800 12.8px/1 var(--f-title);
   font-stretch: 125%;
   fill: currentColor;
 }
@@ -766,10 +766,12 @@ mark {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 42%;
-  height: 42%;
+  width: 58%;
+  height: 58%;
   transform: translate(-50%, -50%);
-  color: var(--jaune);
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 14px rgba(66, 20, 4, .32));
 }
 @keyframes spin {
   to {
