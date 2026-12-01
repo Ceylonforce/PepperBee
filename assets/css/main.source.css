@@ -443,7 +443,7 @@ mark { background: none; color: inherit; }
 .topbar {
 	@apply fixed;
 	z-index: 120;
-	top: 0; left: 0; right: 0;
+	top: 14px; left: 0; right: 0;
 	height: var(--topbar-h);
 	padding: 0 var(--gutter);
 	@apply flex items-center justify-between;
@@ -532,10 +532,13 @@ mark { background: none; color: inherit; }
 .s-hero__kicker {
 	@apply relative;
 	z-index: 3;
-	margin-top: -36px;
-	@apply flex justify-center;
+	margin-top: calc(-1 * var(--topbar-h) + 2px);
+	height: var(--topbar-h);
+	padding-inline: clamp(80px, 11vw, 150px);
+	@apply flex items-center justify-center;
 	gap: clamp(14px, 3vw, 48px);
 	@apply flex-wrap;
+	text-align: center;
 }
 .s-hero__by { color: var(--jaune); }
 .s-hero__title {
@@ -1874,7 +1877,10 @@ mark { background: none; color: inherit; }
 
 	/* Hero : logo en haut, pincho dessous */
 	.s-hero__title { top: 34%; width: min(68vw, 300px); }
-	.s-hero__kicker { margin-top: -12px; gap: 12px; font-size: 10px; }
+	.s-hero__kicker { gap: 10px 14px; font-size: 10px; padding-inline: 64px; }
+	@media (max-width: 520px) {
+		.s-hero__kicker { margin-top: 0; height: auto; padding-inline: 0; }
+	}
 	.s-hero__tagline { font-size: clamp(20px, 6vw, 26px); max-width: 15ch; }
 	.countdown__clock b { font-size: 40px; }
 	.s-hero__stamp { width: 84px; bottom: 30%; }

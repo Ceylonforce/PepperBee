@@ -517,7 +517,7 @@ mark {
 .topbar {
   position: fixed;
   z-index: 120;
-  top: 0;
+  top: 14px;
   left: 0;
   right: 0;
   height: var(--topbar-h);
@@ -633,11 +633,15 @@ mark {
 .s-hero__kicker {
   position: relative;
   z-index: 3;
-  margin-top: -36px;
+  margin-top: calc(-1 * var(--topbar-h) + 2px);
+  height: var(--topbar-h);
+  padding-inline: clamp(80px, 11vw, 150px);
   display: flex;
+  align-items: center;
   justify-content: center;
   gap: clamp(14px, 3vw, 48px);
   flex-wrap: wrap;
+  text-align: center;
 }
 .s-hero__by {
   color: var(--jaune);
@@ -2595,9 +2599,16 @@ mark {
     width: min(68vw, 300px);
   }
   .s-hero__kicker {
-    margin-top: -12px;
-    gap: 12px;
+    gap: 10px 14px;
     font-size: 10px;
+    padding-inline: 64px;
+  }
+  @media (max-width: 520px) {
+    .s-hero__kicker {
+      margin-top: 0;
+      height: auto;
+      padding-inline: 0;
+    }
   }
   .s-hero__tagline {
     font-size: clamp(20px, 6vw, 26px);
