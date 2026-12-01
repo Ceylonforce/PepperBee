@@ -33,14 +33,19 @@ export function initCursor() {
 	}
 
 	document.querySelectorAll('[data-magnetic]').forEach((el) => {
-		const qx = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' });
-		const qy = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
+		let qx;
+		let qy;
 		el.addEventListener('pointermove', (e) => {
+			if (!qx) {
+				qx = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' });
+				qy = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
+			}
 			const r = el.getBoundingClientRect();
 			qx((e.clientX - (r.left + r.width / 2)) * 0.28);
 			qy((e.clientY - (r.top + r.height / 2)) * 0.32);
 		});
 		el.addEventListener('pointerleave', () => {
+			if (!qx) return;
 			gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.4)' });
 		});
 	});

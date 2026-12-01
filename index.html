@@ -146,7 +146,33 @@
 			<defs><path id="stamp-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
 			<text><textPath href="#stamp-circle">PEPPERBEE · BEE HERE · BREW HAPPY · SMALL PLATES · </textPath></text>
 		</svg>
-		<img class="stamp__icon" src="./assets/img/logo/pepperbee-logo.png" alt="" width="1024" height="1024" loading="eager" decoding="async">
+		<svg class="stamp__icon" viewBox="0 0 210 210" fill="none" aria-hidden="true" focusable="false">
+			<defs>
+				<filter id="pb-sketch" x="-10%" y="-10%" width="120%" height="120%">
+					<feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="7" result="noise"/>
+					<feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+				</filter>
+			</defs>
+			<g filter="url(#pb-sketch)" stroke-linecap="round" stroke-linejoin="round">
+				<g stroke="var(--creme)" stroke-opacity="0.55" stroke-width="4.2">
+					<path d="M133 97 L104 42 C91 18 53 20 43 47 C34 72 49 95 75 101 L183 123 C186 98 187 72 173 61 C157 49 138 64 133 97 Z"/>
+					<path d="M145 117 L119 152"/>
+					<path d="M91 159 L121 123 L78 114 C46 108 21 134 25 162 C29 186 52 195 77 189 L149 170"/>
+				</g>
+				<g stroke="currentColor" stroke-width="10.5">
+					<path d="M132 95 L103 40 C90 17 53 19 43 46 C34 70 49 93 74 99 L181 121 C184 96 186 71 172 60 C156 48 137 63 132 95 Z"/>
+					<path d="M144 115 L117 151"/>
+					<path d="M89 158 L120 122 L77 113 C45 107 20 133 24 161 C28 185 51 194 76 188 L148 169"/>
+				</g>
+				<g stroke="var(--creme)" stroke-opacity="0.78" stroke-width="3.2">
+					<path d="M56 36 C64 30 76 29 85 33"/>
+					<path d="M156 71 C164 69 171 75 173 84"/>
+					<path d="M38 154 C37 166 44 176 56 179"/>
+					<path d="M180 42 L188 35"/>
+					<path d="M188 53 L197 50"/>
+				</g>
+			</g>
+		</svg>
 	</div>
 
 	<a class="s-hero__scroll" href="#definition" data-cursor-text="Scroll!">
@@ -933,7 +959,7 @@
 	<div class="s-footer__inner">
 		<div class="s-footer__grid">
 			<div class="s-footer__brand">
-				<a class="s-footer__brand-link" href="#top" aria-label="PepperBee — back to top" data-magnetic>
+				<a class="s-footer__brand-link" href="#top" aria-label="PepperBee — back to top">
 					<img class="s-footer__logo" src="./assets/img/logo/pepperbee-logo.png" alt="PepperBee — Bee Here. Brew Happy." width="1024" height="1024" loading="lazy" decoding="async">
 					<div>
 						<span class="s-footer__name">PepperBee</span>

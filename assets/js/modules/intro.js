@@ -106,7 +106,7 @@ export function revealIntro(state) {
 		.from('.s-hero__kicker > *', { y: -30, opacity: 0, stagger: 0.08, duration: 0.9 }, 0.9)
 		.from('.s-hero__foot > *', { y: 40, opacity: 0, stagger: 0.12, duration: 1 }, 1)
 		.from('.s-hero__stamp', { scale: 0, rotation: -180, duration: 1.2, ease: 'back.out(1.7)' }, 1.1)
-		.from('.topbar > *', { y: -60, opacity: 0, stagger: 0.08, duration: 0.9 }, 1.1)
+		.fromTo('.topbar > *', { y: -60, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.9, overwrite: 'auto', clearProps: 'transform' }, 1.1)
 		.from('.s-hero__scroll', { opacity: 0, y: 20, duration: 0.8 }, 1.4);
 	return new Promise((r) => tl.call(r, null, 1.4));
 }

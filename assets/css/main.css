@@ -63,7 +63,13 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--rouge);
-  scrollbar-color: var(--creme) var(--rouge);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 html.lenis, html.lenis body {
   height: auto;
@@ -523,7 +529,7 @@ mark {
 .topbar {
   position: fixed;
   z-index: 120;
-  top: 14px;
+  top: 18px;
   left: 0;
   right: 0;
   height: var(--topbar-h);
@@ -633,15 +639,18 @@ mark {
 .s-hero__kicker {
   position: relative;
   z-index: 3;
-  margin-top: calc(-1 * var(--topbar-h) + 2px);
+  margin-top: calc(-1 * var(--topbar-h) + 6px);
   height: var(--topbar-h);
-  padding-inline: clamp(80px, 11vw, 150px);
+  padding-inline: clamp(72px, 9vw, 128px);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(14px, 3vw, 48px);
-  flex-wrap: wrap;
+  gap: clamp(12px, 2.2vw, 40px);
+  flex-wrap: nowrap;
   text-align: center;
+}
+.s-hero__kicker span {
+  white-space: nowrap;
 }
 .s-hero__by {
   color: var(--jaune);
@@ -770,12 +779,12 @@ mark {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 58%;
-  height: 58%;
+  width: 54%;
+  height: 54%;
   transform: translate(-50%, -50%);
-  object-fit: contain;
-  border-radius: 50%;
-  filter: drop-shadow(0 6px 14px rgba(66, 20, 4, .32));
+  color: var(--jaune);
+  overflow: visible;
+  filter: drop-shadow(0 6px 14px rgba(66, 20, 4, .28));
 }
 @keyframes spin {
   to {
@@ -2492,66 +2501,8 @@ mark {
   .s-def__photo--a {
     width: clamp(160px, 21vw, 240px);
   }
-<<<<<<< HEAD
-  .s-hero__title {
-    top: 34%;
-    width: min(68vw, 300px);
-  }
-  .s-hero__kicker {
-    gap: 10px 14px;
-    font-size: 10px;
-    padding-inline: 64px;
-  }
-  @media (max-width: 520px) {
-    .s-hero__kicker {
-      margin-top: 0;
-      height: auto;
-      padding-inline: 0;
-    }
-  }
-  .s-hero__tagline {
-    font-size: clamp(20px, 6vw, 26px);
-    max-width: 15ch;
-  }
-  .countdown__clock b {
-    font-size: 40px;
-  }
-  .s-hero__stamp {
-    width: 84px;
-    bottom: 30%;
-  }
-  .marquee--a {
-    font-size: 13vw;
-  }
-  .marquee--b {
-    font-size: 7vw;
-  }
-  .s-build__title {
-    font-size: clamp(28px, 8.2vw, 44px);
-  }
-  .s-build__steps {
-    gap: 2px;
-  }
-  .s-build__name {
-    font-size: clamp(20px, 5.5vw, 26px);
-  }
-  .s-build__result {
-    top: calc(var(--topbar-h) + 46vw);
-    bottom: auto;
-    right: var(--gutter);
-    width: 50vw;
-  }
-  .s-build__twist {
-    top: calc(var(--topbar-h) + 46vw);
-    bottom: auto;
-    width: 56vw;
-  }
-  .s-build__twist .s-build__twist-k {
-    font-size: 10px;
-=======
   .s-def__photo--b {
     width: clamp(180px, 25vw, 290px);
->>>>>>> 886bdb75233a158092d2f4b9796557363fe53fd7
   }
   .s-gallery__track {
     padding: calc(var(--topbar-h) + 150px) var(--gutter) 36px 26vw;
@@ -2614,7 +2565,10 @@ mark {
     padding: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 8px) var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom, 0px) + 8px);
   }
   .s-hero__kicker {
-    margin-top: 2px;
+    margin-top: 10px;
+    height: auto;
+    padding-inline: 0;
+    flex-wrap: wrap;
     gap: 6px 14px;
     font-size: 10.5px;
     letter-spacing: .03em;

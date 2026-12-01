@@ -78,7 +78,14 @@ html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
 	background: var(--rouge);
-	scrollbar-color: var(--creme) var(--rouge);
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+	display: none;
+	width: 0;
+	height: 0;
 }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -445,7 +452,7 @@ mark { background: none; color: inherit; }
 .topbar {
 	@apply fixed;
 	z-index: 120;
-	top: 14px; left: 0; right: 0;
+	top: 18px; left: 0; right: 0;
 	height: var(--topbar-h);
 	padding: 0 var(--gutter);
 	@apply flex items-center justify-between;
@@ -534,14 +541,15 @@ mark { background: none; color: inherit; }
 .s-hero__kicker {
 	@apply relative;
 	z-index: 3;
-	margin-top: calc(-1 * var(--topbar-h) + 2px);
+	margin-top: calc(-1 * var(--topbar-h) + 6px);
 	height: var(--topbar-h);
-	padding-inline: clamp(80px, 11vw, 150px);
+	padding-inline: clamp(72px, 9vw, 128px);
 	@apply flex items-center justify-center;
-	gap: clamp(14px, 3vw, 48px);
-	@apply flex-wrap;
+	gap: clamp(12px, 2.2vw, 40px);
+	@apply flex-nowrap;
 	text-align: center;
 }
+.s-hero__kicker span { white-space: nowrap; }
 .s-hero__by { color: var(--jaune); }
 .s-hero__title {
 	@apply absolute;
@@ -627,11 +635,11 @@ mark { background: none; color: inherit; }
 .stamp__icon {
 	@apply absolute;
 	left: 50%; top: 50%;
-	width: 58%; height: 58%;
+	width: 54%; height: 54%;
 	transform: translate(-50%, -50%);
-	object-fit: contain;
-	border-radius: 50%;
-	filter: drop-shadow(0 6px 14px rgba(66, 20, 4, .32));
+	color: var(--jaune);
+	overflow: visible;
+	filter: drop-shadow(0 6px 14px rgba(66, 20, 4, .28));
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 .s-hero__stamp { z-index: 3; right: calc(var(--gutter) + 2vw); top: 22%; }
@@ -1840,84 +1848,6 @@ mark { background: none; color: inherit; }
 /* ==========================================================================
    Tablette (761px — 1024px)
    ========================================================================== */
-<<<<<<< HEAD
-@media (max-width: 760px) {
-	:root { --topbar-h: 68px; }
-	.topbar__logo { width: 52px; }
-
-	/* Hero : logo en haut, pincho dessous */
-	.s-hero__title { top: 34%; width: min(68vw, 300px); }
-	.s-hero__kicker { gap: 10px 14px; font-size: 10px; padding-inline: 64px; }
-	@media (max-width: 520px) {
-		.s-hero__kicker { margin-top: 0; height: auto; padding-inline: 0; }
-	}
-	.s-hero__tagline { font-size: clamp(20px, 6vw, 26px); max-width: 15ch; }
-	.countdown__clock b { font-size: 40px; }
-	.s-hero__stamp { width: 84px; bottom: 30%; }
-
-	/* Bandeaux */
-	.marquee--a { font-size: 13vw; }
-	.marquee--b { font-size: 7vw; }
-
-	/* Pincho qui s'assemble */
-	.s-build__title { font-size: clamp(28px, 8.2vw, 44px); }
-	.s-build__steps { gap: 2px; }
-	.s-build__name { font-size: clamp(20px, 5.5vw, 26px); }
-	.s-build__result { top: calc(var(--topbar-h) + 46vw); bottom: auto; right: var(--gutter); width: 50vw; }
-	.s-build__twist { top: calc(var(--topbar-h) + 46vw); bottom: auto; width: 56vw; }
-	.s-build__twist .s-build__twist-k { font-size: 10px; }
-
-	/* Galerie */
-	.s-gallery__track { padding: calc(var(--topbar-h) + 120px) var(--gutter) 30px 8vw; gap: 18px; }
-	.card { width: 66vw; }
-	.card--low { transform: translateY(3vh); }
-	.card--end { width: 60vw; }
-	.card__num { font-size: 34px; }
-
-	/* Noms */
-	.names-row__item { font-size: 10vw; }
-
-	/* Amigos : cadre plus haut pour remplir l'écran pendant l'épinglage */
-	.duo__frame { aspect-ratio: 4 / 5; }
-	.duo__illu-in img { width: 96%; height: 96%; }
-	.s-amigos__pola { height: 108vw; margin-top: 40px; }
-	.pola { width: 62vw; padding: 8px 8px 40px; }
-	.s-amigos__illu { width: 86vw; }
-	.s-amigos__how { flex-direction: column; align-items: center; gap: 12px; }
-
-	/* Horaires */
-	.hours__row { font-size: 13vw; }
-	.s-hours__sign { width: 78vw; }
-
-	/* Nous trouver */
-	.s-visit { padding-top: calc(80px + 2 * var(--wave)); padding-bottom: 90px; }
-	.s-visit__title { font-size: 13vw; }
-	.s-visit__address { font-size: 8vw; }
-	.s-visit__live { width: 100%; }
-	.s-visit__actions { gap: 10px; }
-	.s-visit__actions .btn { min-height: 46px; padding: .7em 1.1em; font-size: 12px; }
-	.s-visit__pictos { gap: 10px 14px; justify-content: space-between; width: 100%; }
-	.s-visit__bubble { width: 56px; height: 56px; }
-	.s-visit__bubble svg { width: 34px; height: 34px; }
-	.s-visit__pictos li { font-size: 9px; max-width: 72px; }
-	.vmap__frame { border-radius: 20px; }
-	.vmap__poi { font-size: 9.5px; padding: 4px 8px 4px 18px; }
-	.vmap__poi--volg, .vmap__poi--eglise { display: none; }
-	.s-hero__stamp { bottom: 40%; }
-	.vmap__poi::before { left: 6px; width: 7px; height: 7px; margin-top: -3.5px; }
-	.vmap__aqui { font-size: 14px; padding: 6px 10px; bottom: 36px; }
-	.vmap__pin { transform-origin: 50% 100%; scale: .8; }
-	.s-visit__illu { width: 96px; right: -2%; bottom: -12%; }
-	.s-visit__marquee-track { font-size: 30vw; }
-
-	/* Final */
-	.s-end__bar { padding: 18px 20px; border-radius: 22px; }
-	.s-end__bar-url { font-size: 8vw; }
-	.s-end__trad { font-size: 14px; margin-bottom: 8px; }
-	.s-end__credits { flex-direction: column; gap: 10px; }
-	.credit { font-size: 12px; }
-	.credit__bubble { max-width: 78vw; }
-=======
 @media (max-width: 1024px) and (min-width: 761px) {
 	.s-def { padding: clamp(90px, 14vw, 150px) clamp(32px, 5vw, 56px); }
 	.s-def__photo--a { width: clamp(160px, 21vw, 240px); }
@@ -1926,7 +1856,6 @@ mark { background: none; color: inherit; }
 	.card { width: clamp(230px, 31vw, 330px); }
 	.s-hours .hours__row { font-size: clamp(46px, 6.8vw, 84px); }
 	.s-visit__grid { gap: clamp(36px, 5vw, 56px); }
->>>>>>> 886bdb75233a158092d2f4b9796557363fe53fd7
 }
 
 /* ==========================================================================
@@ -1965,7 +1894,10 @@ mark { background: none; color: inherit; }
 		padding: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 8px) var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom, 0px) + 8px);
 	}
 	.s-hero__kicker {
-		margin-top: 2px;
+		margin-top: 10px;
+		height: auto;
+		padding-inline: 0;
+		flex-wrap: wrap;
 		gap: 6px 14px;
 		font-size: 10.5px;
 		letter-spacing: .03em;
