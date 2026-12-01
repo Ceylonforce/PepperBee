@@ -22,6 +22,10 @@ export function initCursor() {
 		addEventListener('pointerdown', () => cursor.classList.add('is-down'));
 		addEventListener('pointerup', () => cursor.classList.remove('is-down'));
 		document.addEventListener('pointerover', (e) => {
+			if (e.target.closest('iframe')) {
+				cursor.classList.remove('is-on', 'is-hover');
+				return;
+			}
 			const t = e.target.closest('a, button, [data-cursor-text]');
 			cursor.classList.toggle('is-hover', !!t);
 			if (label) label.textContent = t ? t.dataset.cursorText || 'Let’s go!' : '';

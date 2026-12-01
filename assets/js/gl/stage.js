@@ -12,6 +12,7 @@
  */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createMaterials } from 'pepperbee/gl/food';
 import * as S from 'pepperbee/gl/scenes';
 
@@ -43,8 +44,12 @@ export async function createStage(state, data) {
 	const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 	pmrem.dispose();
 
-	const mats = await createMaterials(data);
-	const kit = { renderer, env, mats, mobile };
+	const gltfLoader = new GLTFLoader();
+	const [mats, heroGltf] = await Promise.all([
+		createMaterials(data),
+		gltfLoader.loadAsync('./assets/models/food-bowl.glb'),
+	]);
+	const kit = { renderer, env, mats, mobile, heroModel: heroGltf.scene };
 
 	const factories = { hero: S.hero, build: S.build, drinks: S.drinks, rain: S.rain };
 	const views = [];

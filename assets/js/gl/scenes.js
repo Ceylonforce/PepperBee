@@ -80,22 +80,33 @@ function frame(camera, w, h, shift = 0, lift = 0) {
 }
 
 /* ===========================================================================
-   HERO — pincho « Le Suisse » au drapeau PepperBee + ingrédients en orbite
+   HERO — bol garni 3D (GLB) + ingrédients en orbite
    ======================================================================== */
 export function hero(kit, state) {
 	const { mats } = kit;
 	const scene = new THREE.Scene();
-	const key = lights(scene, kit.env, { keyI: 3, envI: 0.55, keyPos: [4.6, 6.2, 2.8], shadow: 2.6, mapSize: kit.mobile ? 768 : 1024 });
+	const key = lights(scene, kit.env, { keyI: 3, envI: 0.75, keyPos: [4.6, 6.2, 2.8], shadow: 2.6, mapSize: kit.mobile ? 768 : 1024 });
 	const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 80);
 
 	const spin = new THREE.Group();
-	const p = D.pinchoPecheur(mats, { flag: true, seed: 33 });
-	p.group.position.y = -0.62;
-	spin.add(p.group);
+	const bowl = kit.heroModel.clone(true);
+	const bowlBox = new THREE.Box3().setFromObject(bowl);
+	const bowlSize = new THREE.Vector3();
+	const bowlCenter = new THREE.Vector3();
+	bowlBox.getSize(bowlSize);
+	bowlBox.getCenter(bowlCenter);
+	const maxDim = Math.max(bowlSize.x, bowlSize.y, bowlSize.z) || 1;
+	const fit = 2.75 / maxDim;
+	bowl.position.sub(bowlCenter);
+	const holder = new THREE.Group();
+	holder.add(bowl);
+	holder.scale.setScalar(fit);
+	holder.position.y = -0.15;
+	spin.add(holder);
 	scene.add(spin);
 
 	const shadow = F.contactShadow(mats, 3.2, 2.6);
-	shadow.position.y = -1.45;
+	shadow.position.y = -1.35;
 	scene.add(shadow);
 
 	const r = rng(77);
@@ -128,15 +139,14 @@ export function hero(kit, state) {
 	});
 	shadows(scene);
 
-	// Collisions : les ingrédients se repoussent entre eux, rebondissent sur le pincho
-	// et son drapeau, et la souris peut les bousculer.
+	// Collisions : les ingrédients se repoussent entre eux, rebondissent sur le bol
+	// central, et la souris peut les bousculer.
 	const tmp = new THREE.Vector3();
 	const ray = new THREE.Raycaster();
 	const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 	const mouse = new THREE.Vector3(99, 99, 0);
 	const ndc = new THREE.Vector2();
 	const solids = [
-		{ c: new THREE.Vector3(), r: 0 },
 		{ c: new THREE.Vector3(), r: 0 },
 	];
 	const push = (o, nx, ny, nz, depth, strength) => {
@@ -164,28 +174,25 @@ export function hero(kit, state) {
 			const exit = s.p;
 
 			camera.position.set(sm.x * 0.6, 0.5 - sm.y * 0.3, portrait ? 13.5 : 10);
-			// Portrait : le pincho descend sous le logo au lieu de le masquer.
+			// Portrait : le bol descend sous le logo au lieu de le masquer.
 			camera.lookAt(0, portrait ? 0.86 : 0.25, 0);
 			frame(camera, w, h, 0, 0);
 
 			const base = portrait ? 0.8 : 1.05;
 			spin.scale.setScalar(Math.max(0.001, base * enter * (1 + exit * 0.5)));
 			spin.rotation.y = t * 0.42 + sm.x * 0.7 + (1 - enter) * 4 + exit * 2.4;
-			spin.rotation.x = 0.14 + sm.y * 0.15 - exit * 0.4;
+			spin.rotation.x = 0.42 + sm.y * 0.16 - exit * 0.4;
 			spin.rotation.z = Math.sin(t * 0.7) * 0.05;
 			spin.position.y = Math.sin(t * 1.25) * 0.09 + exit * 3.2;
-			if (p.wave) p.wave(t, 1);
 			aim(key, 0, spin.position.y + 0.4, 0);
 
 			shadow.material.opacity = clamp(enter) * (1 - exit) * (0.8 - Math.sin(t * 1.25) * 0.15);
 			shadow.scale.setScalar(base * (1 + Math.sin(t * 1.25) * 0.05));
 
-			// Obstacles : corps du pincho et drapeau.
+			// Obstacle : corps du bol central.
 			const ps = spin.scale.x;
-			solids[0].c.set(0, spin.position.y - 0.3 * ps, 0);
-			solids[0].r = 1.3 * ps;
-			solids[1].c.set(0.45 * ps, spin.position.y + 1.45 * ps, 0);
-			solids[1].r = 0.55 * ps;
+			solids[0].c.set(0, spin.position.y - 0.1 * ps, 0);
+			solids[0].r = 1.45 * ps;
 
 			// Souris → point sur le plan z = 0.
 			ndc.set(s.mx, -s.my);
@@ -385,7 +392,7 @@ export function build(kit, state) {
 			const dist = (portrait ? 16.5 : 8.2) - zoom * (portrait ? 2 : 1.4) + pan * 0.4;
 			camera.position.set(cx + Math.sin(t * 0.3) * 0.15, 2.4 - zoom * 0.6, dist);
 			camera.lookAt(cx, portrait ? 0.9 : 0.55, 0);
-			frame(camera, w, h, portrait ? 0 : 0.11, 0);
+			frame(camera, w, h, portrait ? 0 : 0.15, 0);
 			aim(key, cx, 0.4, 0);
 		},
 	};

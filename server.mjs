@@ -9,6 +9,7 @@ const assets = resolve(root, 'assets') + sep;
 const port = Number(process.env.PORT || 4174);
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
+  '.glb': 'model/gltf-binary',
   '.html': 'text/html; charset=utf-8',
   '.ico': 'image/x-icon',
   '.js': 'text/javascript; charset=utf-8',
