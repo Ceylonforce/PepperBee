@@ -38,7 +38,18 @@ export function initSections(state, lenis) {
 			mask: 'lines',
 			linesClass: 'split-line',
 			autoSplit: true,
-			onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 1.1, stagger: 0.1, ease: 'expo.out', delay: 1.1 }),
+			onSplit: (self) =>
+				gsap.from(self.lines, {
+					yPercent: 105,
+					duration: 1.1,
+					stagger: 0.1,
+					ease: 'expo.out',
+					delay: 1.1,
+					onComplete: () => {
+						(self.masks || []).forEach((m) => (m.style.overflow = 'visible'));
+						self.lines.forEach((l) => (l.style.overflow = 'visible'));
+					},
+				}),
 		});
 	});
 
@@ -89,7 +100,10 @@ export function initSections(state, lenis) {
 		el.replaceWith(wipe);
 		wipe.appendChild(inner);
 		inner.appendChild(el);
-		gsap.timeline({ scrollTrigger: { trigger: wipe, start: 'top 85%', once: true } })
+		gsap.timeline({
+			scrollTrigger: { trigger: wipe, start: 'top 85%', once: true },
+			onComplete: () => (wipe.style.overflow = 'visible'),
+		})
 			.fromTo(wipe, { xPercent: -100 }, { xPercent: 0, duration: 1.6, ease: 'power2.inOut' }, 0)
 			.fromTo(inner, { xPercent: 100 }, { xPercent: 0, duration: 1.6, ease: 'power2.inOut' }, 0);
 	});

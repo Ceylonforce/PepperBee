@@ -3,8 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "dev": "node server.mjs",
     "start": "node server.mjs",
-    "build:css": "tailwindcss -i assets/css/main.source.css -o assets/css/main.css"
+    "preview": "node server.mjs",
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -i assets/css/main.source.css -o assets/css/main.css",
+    "watch:css": "tailwindcss -i assets/css/main.source.css -o assets/css/main.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "4.3.1",
