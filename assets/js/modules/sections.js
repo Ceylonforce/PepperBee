@@ -153,6 +153,13 @@ export function initSections(state, lenis) {
 		const rot = gsap.quickTo(badge, 'rotation', { duration: 0.6, ease: 'power3' });
 		ScrollTrigger.create({ onUpdate: (s) => rot(gsap.utils.clamp(-20, 20, s.getVelocity() / 120)) });
 	}
+	const topbar = $('[data-topbar]');
+	if (topbar) {
+		ScrollTrigger.create({
+			start: 40,
+			onUpdate: (s) => topbar.classList.toggle('is-scrolled', s.scroll() > 40),
+		});
+	}
 
 	/* ---------- Bandeaux infinis, accélérés par le scroll ---------- */
 	const loops = [];
@@ -352,14 +359,17 @@ export function initSections(state, lenis) {
 	}
 
 	/* ---------- 09 Nous trouver ---------- */
-	gsap.from('.s-visit__pictos li, .s-visit__actions > *', {
-		y: 30,
-		opacity: 0,
-		stagger: 0.06,
-		duration: 0.7,
-		ease: 'back.out(2)',
-		scrollTrigger: { trigger: '.s-visit__actions', start: 'top 90%', once: true },
-	});
+	const visitTrigger = $('.s-visit__actions') || $('.s-visit__pictos');
+	if (visitTrigger) {
+		gsap.from('.s-visit__pictos li, .s-visit__actions > *', {
+			y: 30,
+			opacity: 0,
+			stagger: 0.06,
+			duration: 0.7,
+			ease: 'back.out(2)',
+			scrollTrigger: { trigger: visitTrigger, start: 'top 90%', once: true },
+		});
+	}
 	gsap.fromTo('.s-visit__illu', { rotate: -25, scale: 0.6 }, {
 		rotate: 8,
 		scale: 1,

@@ -389,9 +389,9 @@ export function build(kit, state) {
 			const zoom = easeInOut(range(P, 0.62, 0.72)) * (1 - pan);
 			const cx = lerp(0, 5.2, pan);
 			// Portrait : on recule nettement pour que la tranche tienne dans l'écran.
-			const dist = (portrait ? 16.5 : 8.2) - zoom * (portrait ? 2 : 1.4) + pan * 0.4;
+			const dist = (portrait ? 15.2 : 8.2) - zoom * (portrait ? 1.8 : 1.4) + pan * 0.4;
 			camera.position.set(cx + Math.sin(t * 0.3) * 0.15, 2.4 - zoom * 0.6, dist);
-			camera.lookAt(cx, portrait ? 0.9 : 0.55, 0);
+			camera.lookAt(cx, portrait ? 0.42 : 0.55, 0);
 			frame(camera, w, h, portrait ? 0 : 0.15, 0);
 			aim(key, cx, 0.4, 0);
 		},
