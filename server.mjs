@@ -1,12 +1,14 @@
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { networkInterfaces } from 'node:os';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
 const assets = resolve(root, 'assets') + sep;
 const port = Number(process.env.PORT || 4174);
+const host = process.env.HOST || '0.0.0.0';
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.glb': 'model/gltf-binary',
@@ -57,6 +59,15 @@ createServer(async (request, response) => {
   const stream = createReadStream(file);
   stream.on('error', () => response.destroy());
   stream.pipe(response);
-}).listen(port, '127.0.0.1', () => {
-  console.log('PepperBee preview at http://127.0.0.1:' + port);
+}).listen(port, host, () => {
+  console.log(`PepperBee preview at http://${host === '0.0.0.0' ? '127.0.0.1' : host}:${port}`);
+  if (host === '0.0.0.0') {
+    for (const group of Object.values(networkInterfaces())) {
+      for (const iface of group || []) {
+        if (iface.family === 'IPv4' && !iface.internal) {
+          console.log(`Network:            http://${iface.address}:${port}`);
+        }
+      }
+    }
+  }
 });
