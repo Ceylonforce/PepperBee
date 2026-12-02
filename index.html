@@ -638,14 +638,14 @@
 				</ol>
 
 				<div class="s-build__result" data-build-result>
-					<span class="dish-wordmark">The PepperBee</span>
+					<span class="dish-wordmark">Cheesy Chicken Burger</span>
 					<p>Stacked fresh, layer by layer.<br>Crafted for every single bite.</p>
 				</div>
 
 				<div class="s-build__twist" data-build-twist>
-					<p class="s-build__twist-k">Same recipe, another way</p>
+					<p class="s-build__twist-k">Twirled fresh to order</p>
 					<span class="dish-wordmark">Spaghetti Dish</span>
-					<p>Over warm potatoes,<br>served bubbling in its mini skillet.</p>
+					<p>Tender pasta in a rich, savory sauce,<br>served hot and ready to twirl.</p>
 				</div>
 
 				<div class="s-build__progress" aria-hidden="true"><span data-build-bar></span></div>
@@ -1228,14 +1228,37 @@
 							</text>
 						</svg>
 						<div class="visit-dish">
-							<svg class="visit-steam" viewBox="0 0 160 90" fill="none" stroke="currentColor"
-								stroke-width="5" stroke-linecap="round">
-								<path d="M40 86c-14-14 14-24 0-40s12-26 2-42" />
-								<path d="M80 86c-14-14 14-24 0-40s12-26 2-42" />
-								<path d="M120 86c-14-14 14-24 0-40s12-26 2-42" />
+							<svg class="visit-dish__img" viewBox="0 0 210 210" fill="none" aria-hidden="true" focusable="false">
+								<defs>
+									<filter id="pb-visit-sketch" x="-10%" y="-10%" width="120%" height="120%">
+										<feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="2" seed="7"
+											result="noise" />
+										<feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R"
+											yChannelSelector="G" />
+									</filter>
+								</defs>
+								<g filter="url(#pb-visit-sketch)" stroke-linecap="round" stroke-linejoin="round">
+									<g stroke="var(--rouge)" stroke-opacity="0.45" stroke-width="4.2">
+										<path
+											d="M133 97 L104 42 C91 18 53 20 43 47 C34 72 49 95 75 101 L183 123 C186 98 187 72 173 61 C157 49 138 64 133 97 Z" />
+										<path d="M145 117 L119 152" />
+										<path d="M91 159 L121 123 L78 114 C46 108 21 134 25 162 C29 186 52 195 77 189 L149 170" />
+									</g>
+									<g stroke="currentColor" stroke-width="10.5">
+										<path
+											d="M132 95 L103 40 C90 17 53 19 43 46 C34 70 49 93 74 99 L181 121 C184 96 186 71 172 60 C156 48 137 63 132 95 Z" />
+										<path d="M144 115 L117 151" />
+										<path d="M89 158 L120 122 L77 113 C45 107 20 133 24 161 C28 185 51 194 76 188 L148 169" />
+									</g>
+									<g stroke="var(--rouge)" stroke-opacity="0.85" stroke-width="3.2">
+										<path d="M56 36 C64 30 76 29 85 33" />
+										<path d="M156 71 C164 69 171 75 173 84" />
+										<path d="M38 154 C37 166 44 176 56 179" />
+										<path d="M180 42 L188 35" />
+										<path d="M188 53 L197 50" />
+									</g>
+								</g>
 							</svg>
-							<img src="./assets/img/illu/cazuela.svg" alt="" loading="lazy" decoding="async" width="1447"
-								height="1046" class="visit-dish__img">
 						</div>
 					</figure>
 				</div>

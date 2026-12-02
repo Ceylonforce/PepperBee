@@ -1489,7 +1489,7 @@ mark { background: none; color: inherit; }
 	animation: dish-bob 4.2s ease-in-out infinite;
 	transform-origin: 50% 80%;
 }
-.visit-dish__img { width: 100%; }
+.visit-dish__img { width: 100%; height: auto; overflow: visible; }
 .visit-steam {
 	@apply absolute;
 	left: 26%;

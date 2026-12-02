@@ -2029,6 +2029,8 @@ mark {
 }
 .visit-dish__img {
   width: 100%;
+  height: auto;
+  overflow: visible;
 }
 .visit-steam {
   position: absolute;
