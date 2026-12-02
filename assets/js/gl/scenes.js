@@ -281,22 +281,145 @@ export function build(kit, state) {
 
 	const turn = new THREE.Group();
 	scene.add(turn);
-	const p = D.pinchoSuisse(mats, { flag: false, seed: 5 });
-	turn.add(p.group);
-	const parts = p.parts;
+
+	// Découpe du modèle burger.glb en 5 couches empilables (pain bas, salade, steak+fromage, légumes, pain haut).
+	const splitBurger = (srcModel) => {
+		const root = srcModel.clone(true);
+		root.updateMatrixWorld(true);
+		const fullBox = new THREE.Box3().setFromObject(root);
+		const fullSize = new THREE.Vector3();
+		const fullCenter = new THREE.Vector3();
+		fullBox.getSize(fullSize);
+		fullBox.getCenter(fullCenter);
+		const maxDim = Math.max(fullSize.x, fullSize.y, fullSize.z) || 1;
+		const fit = 2.45 / maxDim;
+		const toNorm = new THREE.Matrix4()
+			.makeTranslation(0, -0.31, 0)
+			.multiply(new THREE.Matrix4().makeScale(fit, fit, fit))
+			.multiply(new THREE.Matrix4().makeTranslation(-fullCenter.x, -fullBox.min.y, -fullCenter.z));
+
+		const layers = {
+			bottomBun: new THREE.Group(),
+			lettuce: new THREE.Group(),
+			patty: new THREE.Group(),
+			veggies: new THREE.Group(),
+			topBun: new THREE.Group(),
+		};
+
+		const splitBunByIslands = (mesh, xform) => {
+			const geom = mesh.geometry;
+			const pos = geom.getAttribute('position');
+			const index = geom.getIndex();
+			if (!pos || !index) return;
+			const n = pos.count;
+			const parent = new Int32Array(n);
+			for (let i = 0; i < n; i++) parent[i] = i;
+			const find = (x) => {
+				while (parent[x] !== x) {
+					parent[x] = parent[parent[x]];
+					x = parent[x];
+				}
+				return x;
+			};
+			const union = (a, b) => {
+				const ra = find(a);
+				const rb = find(b);
+				if (ra !== rb) parent[ra] = rb;
+			};
+			const arr = index.array;
+			for (let i = 0; i < arr.length; i += 3) {
+				union(arr[i], arr[i + 1]);
+				union(arr[i + 1], arr[i + 2]);
+			}
+			const minZ = new Map();
+			for (let i = 0; i < n; i++) {
+				const r = find(i);
+				const z = pos.getZ(i);
+				const cur = minZ.get(r);
+				if (cur === undefined || z < cur) minZ.set(r, z);
+			}
+			const buckets = { bottomBun: [], patty: [], topBun: [] };
+			for (let i = 0; i < arr.length; i += 3) {
+				const z = minZ.get(find(arr[i]));
+				const key = z < 0.2 ? 'bottomBun' : z < 1.25 ? 'patty' : 'topBun';
+				buckets[key].push(arr[i], arr[i + 1], arr[i + 2]);
+			}
+			for (const [key, tris] of Object.entries(buckets)) {
+				if (!tris.length) continue;
+				const g = geom.clone();
+				g.setIndex(tris);
+				g.applyMatrix4(xform);
+				g.computeBoundingBox();
+				g.computeBoundingSphere();
+				const part = new THREE.Mesh(g, mesh.material);
+				layers[key].add(part);
+			}
+		};
+
+		root.traverse((o) => {
+			if (!o.isMesh) return;
+			const xform = toNorm.clone().multiply(o.matrixWorld);
+			const name = (o.name || '').toLowerCase();
+			if (name.includes('bun')) {
+				splitBunByIslands(o, xform);
+			} else {
+				const g = o.geometry.clone();
+				g.applyMatrix4(xform);
+				g.computeBoundingBox();
+				g.computeBoundingSphere();
+				const part = new THREE.Mesh(g, o.material);
+				const target = name.includes('lettuce') || name.includes('plane') ? layers.lettuce : layers.veggies;
+				target.add(part);
+			}
+		});
+
+		// Recentrer chaque couche autour de son propre pivot (uniquement les sommets utilisés) pour une chute et rotation naturelles.
+		const layerBox = new THREE.Box3();
+		const layerCenter = new THREE.Vector3();
+		const vTmp = new THREE.Vector3();
+		for (const g of Object.values(layers)) {
+			if (!g.children.length) continue;
+			layerBox.makeEmpty();
+			for (const child of g.children) {
+				const pos = child.geometry.getAttribute('position');
+				const idx = child.geometry.getIndex();
+				if (idx) {
+					const arr = idx.array;
+					for (let i = 0; i < arr.length; i++) {
+						vTmp.fromBufferAttribute(pos, arr[i]);
+						layerBox.expandByPoint(vTmp);
+					}
+				} else if (pos) {
+					for (let i = 0; i < pos.count; i++) {
+						vTmp.fromBufferAttribute(pos, i);
+						layerBox.expandByPoint(vTmp);
+					}
+				}
+			}
+			layerBox.getCenter(layerCenter);
+			for (const child of g.children) {
+				child.geometry.translate(-layerCenter.x, -layerCenter.y, -layerCenter.z);
+			}
+			g.position.copy(layerCenter);
+		}
+		return layers;
+	};
+
+	const parts = splitBurger(kit.heroModel);
 	const order = [
-		[parts.bread, 0.02, 0.15],
-		[parts.cheese, 0.14, 0.24],
-		[parts.corni, 0.36, 0.47],
-		[parts.onion, 0.46, 0.57],
-		[parts.pick, 0.57, 0.67],
+		[parts.bottomBun, 0.02, 0.15],
+		[parts.lettuce, 0.14, 0.28],
+		[parts.patty, 0.3, 0.44],
+		[parts.veggies, 0.45, 0.57],
+		[parts.topBun, 0.57, 0.66],
 	];
 	for (const [o] of order) {
 		o.userData.rest = o.position.clone();
 		o.userData.restRot = o.rotation.clone();
+		turn.add(o);
 	}
 	const burst = F.sparks(mats, 10);
-	burst.position.set(0, 2.05, 0.3);
+	burst.position.set(0, 1.55, 0.3);
 	scene.add(burst);
 
 	// Cazuela à droite.
@@ -336,24 +459,13 @@ export function build(kit, state) {
 			const P = state.build.p;
 			const portrait = w / h < 0.85;
 
-			drop(parts.bread, range(P, 0.02, 0.15), 5);
+			drop(parts.bottomBun, range(P, 0.02, 0.15), 5);
 			bits.visible = range(P, 0.02, 0.15) > 0.36;
-			drop(parts.cheese, range(P, 0.14, 0.23), 4);
-			parts.cheese.morphTargetInfluences[0] = easeInOut(range(P, 0.21, 0.36));
-			const pep = range(P, 0.33, 0.38);
-			parts.pepper.visible = pep > 0;
-			parts.pepper.scale.setScalar(Math.max(0.001, pep));
-			parts.pepper.position.y = 0.01 * (1 - parts.cheese.morphTargetInfluences[0]);
-			drop(parts.corni, range(P, 0.36, 0.47), 3.5);
-			drop(parts.onion, range(P, 0.46, 0.57), 3.5);
-
-			// Le pic tombe tout droit et se plante.
-			const pk = range(P, 0.57, 0.66);
-			parts.pick.visible = pk > 0;
-			parts.pick.position.copy(parts.pick.userData.rest);
-			parts.pick.position.y += (1 - easeOutCubic(pk) ** 2) * 5;
-			parts.pick.rotation.z = parts.pick.userData.restRot.z + Math.sin(range(P, 0.66, 0.72) * Math.PI * 3) * 0.06 * (1 - range(P, 0.66, 0.72));
-			burst.userData.play(range(P, 0.655, 0.73), 0.75);
+			drop(parts.lettuce, range(P, 0.14, 0.28), 4.2);
+			drop(parts.patty, range(P, 0.3, 0.44), 4);
+			drop(parts.veggies, range(P, 0.45, 0.57), 3.6);
+			drop(parts.topBun, range(P, 0.57, 0.66), 4.4);
+			burst.userData.play(range(P, 0.64, 0.73), 0.75);
 
 			// Vitrine : le pincho tourne.
 			const show = range(P, 0.66, 0.84);

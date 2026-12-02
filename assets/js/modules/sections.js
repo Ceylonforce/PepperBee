@@ -220,7 +220,7 @@ export function initSections(state, lenis) {
 		const bar = $('[data-build-bar]');
 		const result = $('[data-build-result]');
 		const twist = $('[data-build-twist]');
-		const marks = [0.02, 0.14, 0.36, 0.46, 0.57, 0.66];
+		const marks = [0.02, 0.14, 0.3, 0.45, 0.57, 0.66];
 		const show = (el, on) => gsap.to(el, { autoAlpha: on ? 1 : 0, y: on ? 0 : 24, duration: 0.5, overwrite: true });
 		let rOn = false;
 		let tOn = false;
