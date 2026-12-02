@@ -422,18 +422,25 @@ export function build(kit, state) {
 	burst.position.set(0, 1.55, 0.3);
 	scene.add(burst);
 
-	// Cazuela à droite.
-	const caz = D.cazuela(mats, { kind: 'suissesse', seed: 43 });
-	caz.group.position.set(5.2, -0.46, 0);
-	caz.group.scale.setScalar(1.15);
+	// Modèle 3D à droite (remplace Spaghetti Dish).
+	const cazGroup = new THREE.Group();
+	const bowl = kit.bowlModel.clone(true);
+	bowl.updateMatrixWorld(true);
+	const bowlBox = new THREE.Box3().setFromObject(bowl);
+	const bowlSize = new THREE.Vector3();
+	const bowlCenter = new THREE.Vector3();
+	bowlBox.getSize(bowlSize);
+	bowlBox.getCenter(bowlCenter);
+	const bowlFit = 2.85 / (Math.max(bowlSize.x, bowlSize.y, bowlSize.z) || 1);
+	bowl.position.set(-bowlCenter.x, -bowlBox.min.y, -bowlCenter.z);
+	const bowlHolder = new THREE.Group();
+	bowlHolder.add(bowl);
+	bowlHolder.scale.setScalar(bowlFit);
+	cazGroup.add(bowlHolder);
+	cazGroup.position.set(5.2, -0.46, 0);
 	const cazShadow = F.contactShadow(mats, 3.6, 3.2);
 	cazShadow.position.set(5.2, -0.47, 0);
-	scene.add(cazShadow, caz.group);
-	const r = rng(9);
-	caz.cubes.forEach((c, i) => {
-		c.userData.delay = i / caz.cubes.length;
-		c.userData.spin = new THREE.Vector3(r() * 6, r() * 6, r() * 6);
-	});
+	scene.add(cazShadow, cazGroup);
 
 	// Miettes tombées de la tranche sur l'ardoise (apparaissent à l'impact).
 	const bits = F.crumbs(mats, kit.mobile ? 22 : 34);
@@ -471,30 +478,14 @@ export function build(kit, state) {
 			const show = range(P, 0.66, 0.84);
 			turn.rotation.y = easeInOut(show) * Math.PI * 2 + Math.sin(t * 0.6) * 0.06;
 
-			// Pommes de terre qui tombent dans la cocotte.
-			const rain = range(P, 0.82, 0.95);
-			for (const c of caz.cubes) {
-				const k = clamp((rain - c.userData.delay * 0.7) / 0.3);
-				c.visible = k > 0;
-				c.position.copy(c.userData.rest);
-				c.position.y += (1 - easeOutBounce(k)) * 4;
-				c.rotation.set(c.userData.restRot.x + (1 - k) * c.userData.spin.x, c.userData.restRot.y + (1 - k) * c.userData.spin.y, c.userData.restRot.z);
-			}
-			const melt = range(P, 0.92, 1);
-			caz.topping.visible = melt > 0;
-			caz.topping.morphTargetInfluences[0] = easeInOut(melt);
-			caz.topping.position.y = caz.topping.userData.baseY + (1 - easeOutCubic(range(P, 0.92, 0.95))) * 2;
-			if (caz.dust) caz.dust.visible = melt > 0.85;
-			caz.extras.forEach((e, i) => {
-				const k = range(P, 0.95 + i * 0.008, 0.99);
-				e.visible = k > 0;
-				e.scale.setScalar(Math.max(0.001, easeOutBack(k) * (e.userData.s ??= e.scale.x)));
-			});
-			caz.forks.forEach((f, i) => {
-				const k = range(P, 0.96 + i * 0.015, 1);
-				f.visible = k > 0;
-				f.position.y = 1.05 + (1 - easeOutBounce(k)) * 3;
-			});
+			// Apparition et rotation du modèle 3D à droite.
+			const cazIn = range(P, 0.81, 0.94);
+			cazGroup.visible = cazIn > 0;
+			cazGroup.scale.setScalar(Math.max(0.001, easeOutBack(clamp(cazIn), 1.25)));
+			cazGroup.position.y = -0.46 + (1 - easeOutBounce(clamp(cazIn))) * 2.2;
+			cazGroup.rotation.y = easeInOut(range(P, 0.84, 1)) * Math.PI * 1.4 + Math.sin(t * 0.65) * 0.08;
+			cazShadow.visible = cazIn > 0;
+			cazShadow.material.opacity = clamp(cazIn) * 0.85;
 
 			// Caméra : plongée douce sur le pincho, puis travelling vers la cazuela.
 			const pan = easeInOut(range(P, 0.8, 0.9));

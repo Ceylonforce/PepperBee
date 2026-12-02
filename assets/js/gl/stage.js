@@ -45,11 +45,12 @@ export async function createStage(state, data) {
 	pmrem.dispose();
 
 	const gltfLoader = new GLTFLoader();
-	const [mats, heroGltf] = await Promise.all([
+	const [mats, heroGltf, bowlGltf] = await Promise.all([
 		createMaterials(data),
 		gltfLoader.loadAsync('./assets/models/burger.glb'),
+		gltfLoader.loadAsync('./assets/models/model.glb'),
 	]);
-	const kit = { renderer, env, mats, mobile, heroModel: heroGltf.scene };
+	const kit = { renderer, env, mats, mobile, heroModel: heroGltf.scene, bowlModel: bowlGltf.scene };
 
 	const factories = { hero: S.hero, build: S.build, drinks: S.drinks, rain: S.rain };
 	const views = [];
