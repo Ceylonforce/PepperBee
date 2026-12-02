@@ -181,7 +181,7 @@ export function hero(kit, state) {
 			const base = portrait ? 0.8 : 1.05;
 			spin.scale.setScalar(Math.max(0.001, base * enter * (1 + exit * 0.5)));
 			spin.rotation.y = t * 0.42 + sm.x * 0.7 + (1 - enter) * 4 + exit * 2.4;
-			spin.rotation.x = 0.42 + sm.y * 0.16 - exit * 0.4;
+			spin.rotation.x = 0.22 + sm.y * 0.16 - exit * 0.4;
 			spin.rotation.z = Math.sin(t * 0.7) * 0.05;
 			spin.position.y = Math.sin(t * 1.25) * 0.09 + exit * 3.2;
 			aim(key, 0, spin.position.y + 0.4, 0);

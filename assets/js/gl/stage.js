@@ -47,7 +47,7 @@ export async function createStage(state, data) {
 	const gltfLoader = new GLTFLoader();
 	const [mats, heroGltf] = await Promise.all([
 		createMaterials(data),
-		gltfLoader.loadAsync('./assets/models/food-bowl.glb'),
+		gltfLoader.loadAsync('./assets/models/burger.glb'),
 	]);
 	const kit = { renderer, env, mats, mobile, heroModel: heroGltf.scene };
 
