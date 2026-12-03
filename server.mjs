@@ -1,6 +1,8 @@
-import { createReadStream } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { createReadStream, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { stat } from 'node:fs/promises';
-import { createServer } from 'node:http';
+import { createServer as createHttpServer } from 'node:http';
+import { createServer as createHttpsServer } from 'node:https';
 import { networkInterfaces } from 'node:os';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +11,7 @@ const root = fileURLToPath(new URL('./', import.meta.url));
 const assets = resolve(root, 'assets') + sep;
 const port = Number(process.env.PORT || 4174);
 const host = process.env.HOST || '0.0.0.0';
+const useHttps = process.env.HTTPS === '1' || process.argv.includes('--https');
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.glb': 'model/gltf-binary',
@@ -22,7 +25,7 @@ const contentTypes = {
   '.woff2': 'font/woff2',
 };
 
-createServer(async (request, response) => {
+const handler = async (request, response) => {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
@@ -59,13 +62,35 @@ createServer(async (request, response) => {
   const stream = createReadStream(file);
   stream.on('error', () => response.destroy());
   stream.pipe(response);
-}).listen(port, host, () => {
-  console.log(`PepperBee preview at http://${host === '0.0.0.0' ? '127.0.0.1' : host}:${port}`);
+};
+
+function getHttpsOptions() {
+  const certDir = resolve(root, '.cert');
+  const keyPath = resolve(certDir, 'key.pem');
+  const certPath = resolve(certDir, 'cert.pem');
+  if (!existsSync(keyPath) || !existsSync(certPath)) {
+    mkdirSync(certDir, { recursive: true });
+    execFileSync('openssl', [
+      'req', '-x509', '-newkey', 'rsa:2048', '-nodes',
+      '-keyout', keyPath, '-out', certPath,
+      '-days', '365', '-subj', '/CN=PepperBee-Local',
+    ], { stdio: 'ignore' });
+  }
+  return { key: readFileSync(keyPath), cert: readFileSync(certPath) };
+}
+
+const protocol = useHttps ? 'https' : 'http';
+const server = useHttps
+  ? createHttpsServer(getHttpsOptions(), handler)
+  : createHttpServer(handler);
+
+server.listen(port, host, () => {
+  console.log(`PepperBee preview at ${protocol}://${host === '0.0.0.0' ? '127.0.0.1' : host}:${port}`);
   if (host === '0.0.0.0') {
     for (const group of Object.values(networkInterfaces())) {
       for (const iface of group || []) {
         if (iface.family === 'IPv4' && !iface.internal) {
-          console.log(`Network:            http://${iface.address}:${port}`);
+          console.log(`Network:            ${protocol}://${iface.address}:${port}`);
         }
       }
     }

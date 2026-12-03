@@ -1364,23 +1364,32 @@ export function wineGlass(mats) {
 }
 
 /** Petites étincelles « dessinées » (traits crème) autour d'un impact. */
-export function sparks(mats, count = 9) {
+export function sparks(mats, count = 9, opts = {}) {
 	const g = new THREE.Group();
 	const geo = new THREE.CapsuleGeometry(0.018, 0.22, 4, 8);
+	const fullCircle = opts.arcStart === undefined && opts.arcEnd === undefined;
+	const start = opts.arcStart ?? 0;
+	const end = opts.arcEnd ?? Math.PI * 2;
+	const denom = fullCircle ? count : Math.max(1, count - 1);
 	for (let i = 0; i < count; i++) {
 		const m = new THREE.Mesh(geo, mats.spark);
-		const a = (i / count) * Math.PI * 2;
+		const a = start + (i / denom) * (end - start);
 		m.userData.dir = new THREE.Vector3(Math.cos(a), Math.sin(a), 0);
 		m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), m.userData.dir);
 		m.visible = false;
 		g.add(m);
 	}
 	/** k : 0 → 1 (vie de l'étincelle). */
-	g.userData.play = (k, radius = 0.8) => {
+	g.userData.play = (k, radius = 0.8, radiusY = radius) => {
 		g.children.forEach((m) => {
 			m.visible = k > 0 && k < 1;
 			const e = 1 - (1 - k) ** 3;
-			m.position.copy(m.userData.dir).multiplyScalar(radius * (0.45 + e * 0.6));
+			const travel = 0.45 + e * 0.6;
+			m.position.set(
+				m.userData.dir.x * radius * travel,
+				m.userData.dir.y * radiusY * travel,
+				0
+			);
 			const s = Math.sin(Math.min(1, k) * Math.PI);
 			m.scale.set(1, Math.max(0.001, s), 1);
 		});

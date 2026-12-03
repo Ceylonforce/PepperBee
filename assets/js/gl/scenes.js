@@ -173,12 +173,12 @@ export function hero(kit, state) {
 			const enter = easeOutBack(clamp(s.enter), 1.4);
 			const exit = s.p;
 
-			camera.position.set(sm.x * 0.6, 0.5 - sm.y * 0.3, portrait ? 13.5 : 10);
-			// Portrait : le bol descend sous le logo au lieu de le masquer.
-			camera.lookAt(0, portrait ? 0.86 : 0.25, 0);
+			camera.position.set(sm.x * 0.6, 0.5 - sm.y * 0.3, portrait ? 14.2 : 10);
+			// Portrait : le bol reste centré entre le logo du haut et la tagline du bas.
+			camera.lookAt(0, portrait ? 0.48 : 0.25, 0);
 			frame(camera, w, h, 0, 0);
 
-			const base = portrait ? 0.8 : 1.05;
+			const base = portrait ? 0.72 : 1.05;
 			spin.scale.setScalar(Math.max(0.001, base * enter * (1 + exit * 0.5)));
 			spin.rotation.y = t * 0.42 + sm.x * 0.7 + (1 - enter) * 4 + exit * 2.4;
 			spin.rotation.x = 0.22 + sm.y * 0.16 - exit * 0.4;
@@ -418,8 +418,17 @@ export function build(kit, state) {
 		o.userData.restRot = o.rotation.clone();
 		turn.add(o);
 	}
-	const burst = F.sparks(mats, 10);
-	burst.position.set(0, 1.55, 0.3);
+	const topBunBox = new THREE.Box3().setFromObject(parts.topBun);
+	const topBunSize = new THREE.Vector3();
+	topBunBox.getSize(topBunSize);
+	const burstRx = topBunSize.x * 0.5 + 0.22;
+	const burstRy = topBunSize.y * 0.5 + 0.26;
+	const burst = F.sparks(mats, 9, { arcStart: -0.04 * Math.PI, arcEnd: 1.04 * Math.PI });
+	burst.position.set(
+		parts.topBun.userData.rest.x,
+		parts.topBun.userData.rest.y - topBunSize.y * 0.08,
+		parts.topBun.userData.rest.z + 0.15
+	);
 	scene.add(burst);
 
 	// Modèle 3D à droite (remplace Spaghetti Dish).
@@ -472,7 +481,7 @@ export function build(kit, state) {
 			drop(parts.patty, range(P, 0.3, 0.44), 4);
 			drop(parts.veggies, range(P, 0.45, 0.57), 3.6);
 			drop(parts.topBun, range(P, 0.57, 0.66), 4.4);
-			burst.userData.play(range(P, 0.64, 0.73), 0.75);
+			burst.userData.play(range(P, 0.64, 0.73), burstRx, burstRy);
 
 			// Vitrine : le pincho tourne.
 			const show = range(P, 0.66, 0.84);
@@ -590,6 +599,105 @@ export function rain(kit, state) {
 	let halfH = 4;
 	let spawnClock = 0;
 	const ptr = { x: 99, y: 99, vx: 0, vy: 0, active: false };
+	const tilt = { gx: 0, gy: -20 };
+	let shakeCooldown = 0;
+	let lastAcc = { x: 0, y: 0, z: 0, init: false };
+
+	const onOrientation = (e) => {
+		if (e.gamma == null && e.beta == null) return;
+		const angle = screen.orientation?.angle ?? window.orientation ?? 0;
+		const g = e.gamma || 0;
+		const b = e.beta || 0;
+		let tx = g;
+		let ty = b;
+		if (angle === 90) { tx = b; ty = -g; }
+		else if (angle === -90 || angle === 270) { tx = -b; ty = g; }
+		else if (angle === 180) { tx = -g; ty = -b; }
+
+		tilt.gx = Math.abs(tx) < 3 ? 0 : Math.sin(THREE.MathUtils.degToRad(clamp(tx, -75, 75))) * 26;
+		const sinB = Math.sin(THREE.MathUtils.degToRad(clamp(ty, -90, 90)));
+		tilt.gy = ty < -8 ? -sinB * 18 : -clamp(0.45 + Math.abs(sinB) * 0.55, 0.45, 1) * 20;
+	};
+
+	const onMotion = (e) => {
+		if (!state.rain.active || !bodies.length) return;
+		let ax = 0;
+		let ay = 0;
+		let az = 0;
+		const acc = e.acceleration;
+		if (acc && acc.x !== null) {
+			ax = acc.x || 0;
+			ay = acc.y || 0;
+			az = acc.z || 0;
+		} else if (e.accelerationIncludingGravity && e.accelerationIncludingGravity.x !== null) {
+			const g = e.accelerationIncludingGravity;
+			if (!lastAcc.init) {
+				lastAcc = { x: g.x || 0, y: g.y || 0, z: g.z || 0, init: true };
+				return;
+			}
+			ax = (g.x || 0) - lastAcc.x;
+			ay = (g.y || 0) - lastAcc.y;
+			az = (g.z || 0) - lastAcc.z;
+			lastAcc.x = lastAcc.x * 0.8 + (g.x || 0) * 0.2;
+			lastAcc.y = lastAcc.y * 0.8 + (g.y || 0) * 0.2;
+			lastAcc.z = lastAcc.z * 0.8 + (g.z || 0) * 0.2;
+		}
+		const mag = Math.hypot(ax, ay, az);
+		if (mag > 7 && shakeCooldown <= 0) {
+			shakeCooldown = 0.14;
+			const str = clamp((mag - 6) / 14, 0.35, 1.4);
+			for (const b of bodies) {
+				b.v.x += clamp(ax * 0.45, -7, 7) + (Math.random() - 0.5) * 6 * str;
+				b.v.y += (5.5 + Math.random() * 5.5) * str;
+				b.w.x += (Math.random() - 0.5) * 4 * str;
+				b.w.y += (Math.random() - 0.5) * 5 * str;
+				b.w.z += (Math.random() - 0.5) * 8 * str;
+			}
+		}
+	};
+
+	let sensorsBound = false;
+	const hintEl = document.querySelector('[data-rain-hint]');
+	const attachSensors = () => {
+		if (sensorsBound) return;
+		sensorsBound = true;
+		window.addEventListener('deviceorientation', onOrientation, { passive: true });
+		window.addEventListener('devicemotion', onMotion, { passive: true });
+		if (mobile && hintEl) hintEl.textContent = 'Psst… tilt, shake, or tap the skewers.';
+	};
+	const needsPermission =
+		typeof DeviceOrientationEvent?.requestPermission === 'function' ||
+		typeof DeviceMotionEvent?.requestPermission === 'function';
+	if (!window.isSecureContext) {
+		console.warn('[PepperBee] Motion/orientation sensors require HTTPS (secure context) on mobile.');
+	} else if (needsPermission) {
+		if (mobile && hintEl) hintEl.textContent = 'Psst… tap anywhere to enable tilt & shake.';
+		const requestOnGesture = async () => {
+			try {
+				const reqs = [];
+				if (typeof DeviceOrientationEvent?.requestPermission === 'function') {
+					reqs.push(DeviceOrientationEvent.requestPermission());
+				}
+				if (typeof DeviceMotionEvent?.requestPermission === 'function') {
+					reqs.push(DeviceMotionEvent.requestPermission());
+				}
+				const results = await Promise.allSettled(reqs);
+				if (results.some((r) => r.status === 'fulfilled' && r.value === 'granted')) {
+					attachSensors();
+				}
+			} catch {
+				// Ignore denied or non-gesture errors; retry on next gesture if needed.
+			}
+			if (sensorsBound) {
+				window.removeEventListener('touchend', requestOnGesture);
+				window.removeEventListener('click', requestOnGesture);
+			}
+		};
+		window.addEventListener('touchend', requestOnGesture, { passive: true });
+		window.addEventListener('click', requestOnGesture, { passive: true });
+	} else {
+		attachSensors();
+	}
 
 	// Tous les pinchos sont créés d'avance (pendant le loader) : la pluie ne fait
 	// que les activer. Cloner en plein scroll coûtait jusqu'à ~190 ms.
@@ -663,10 +771,13 @@ export function rain(kit, state) {
 				}
 			}
 
+			if (shakeCooldown > 0) shakeCooldown -= dt;
+
 			// Sol relevé : la tranche (même penchée) reste entière dans le cadre.
 			const floor = -halfH + 0.82;
 			for (const b of bodies) {
-				b.v.y -= 20 * dt;
+				b.v.x += tilt.gx * dt;
+				b.v.y += tilt.gy * dt;
 				if (ptr.active) {
 					const dx = b.p.x - ptr.x;
 					const dy = b.p.y - ptr.y;
@@ -684,6 +795,10 @@ export function rain(kit, state) {
 					b.v.y *= -0.32;
 					b.v.x *= 0.82;
 					b.w.multiplyScalar(0.72);
+				}
+				if (b.v.y > 0 && b.p.y > halfH - RAD * 0.6) {
+					b.p.y = halfH - RAD * 0.6;
+					b.v.y *= -0.4;
 				}
 				if (Math.abs(b.p.x) > halfW - RAD * 0.6) {
 					b.p.x = Math.sign(b.p.x) * (halfW - RAD * 0.6);

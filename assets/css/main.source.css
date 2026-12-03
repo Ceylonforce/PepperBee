@@ -558,7 +558,7 @@ mark { background: none; color: inherit; }
 	width: min(74vw, 560px, 68vh);
 	transform: translate(-50%, -54%);
 }
-.s-hero__logo { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 28px 60px rgba(66, 20, 4, .32)); }
+.s-hero__logo { width: 100%; height: auto; aspect-ratio: 1 / 1; overflow: visible; filter: drop-shadow(0 28px 60px rgba(66, 20, 4, .32)); }
 .s-hero__logo path { fill: var(--creme); }
 .s-hero__view { z-index: 2; }
 .s-hero__view .gl-fallback { width: min(64vw, 620px); }
@@ -1904,7 +1904,17 @@ mark { background: none; color: inherit; }
 		justify-content: center;
 		text-align: center;
 	}
-	.s-hero__title { top: 32%; width: min(64vw, 270px); }
+	.s-hero__title {
+		position: relative;
+		left: auto;
+		top: auto;
+		transform: none;
+		grid-row: 2;
+		justify-self: center;
+		align-self: start;
+		margin-top: clamp(14px, 2.8svh, 26px);
+		width: min(56vw, 240px, 28svh);
+	}
 	.s-hero__stamp {
 		top: auto;
 		bottom: clamp(134px, 20vh, 186px);
@@ -1920,9 +1930,9 @@ mark { background: none; color: inherit; }
 	}
 	.s-hero__tagline {
 		display: none;
-		font-size: clamp(19px, 5.4vw, 26px);
+		font-size: clamp(17px, 4.8vw, 23px);
 		line-height: 1.08;
-		max-width: 20ch;
+		max-width: 22ch;
 	}
 	.countdown { justify-items: center; text-align: center; }
 	.countdown__clock b { font-size: clamp(36px, 10vw, 48px); }
