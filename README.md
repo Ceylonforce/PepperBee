@@ -4,7 +4,7 @@ Static single-page website for PepperBee (`index.html`), with all images, fonts,
 
 ## Preview
 
-With Node.js installed, double-click `start.cmd` on Windows or run `npm start` from this folder. Open http://127.0.0.1:4174/. Set `PORT` to choose a different port. Serve the files over HTTP so the browser can load the JavaScript modules.
+With Node.js installed, double-click `start.cmd` on Windows or run `npm start` from this folder. Open http://127.0.0.1:4174/. Set `PORT` to choose a different starting port; the server automatically tries the next available port when it is busy. Serve the files over HTTP so the browser can load the JavaScript modules.
 
 ## Style changes
 

@@ -80,11 +80,12 @@ function getHttpsOptions() {
 }
 
 const protocol = useHttps ? 'https' : 'http';
-const server = useHttps
+const createServer = () => useHttps
   ? createHttpsServer(getHttpsOptions(), handler)
   : createHttpServer(handler);
 
 const listen = (currentPort, attemptsLeft = 10) => {
+  const server = createServer();
   server.once('error', (error) => {
     if (error.code === 'EADDRINUSE' && attemptsLeft > 0) {
       const nextPort = currentPort + 1;
