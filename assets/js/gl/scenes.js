@@ -431,25 +431,31 @@ export function build(kit, state) {
 	);
 	scene.add(burst);
 
-	// Modèle 3D à droite (remplace Spaghetti Dish).
+	// Modèle 3D à droite (remplace Spaghetti Dish) — chargé en arrière-plan sans bloquer le hero.
 	const cazGroup = new THREE.Group();
-	const bowl = kit.bowlModel.clone(true);
-	bowl.updateMatrixWorld(true);
-	const bowlBox = new THREE.Box3().setFromObject(bowl);
-	const bowlSize = new THREE.Vector3();
-	const bowlCenter = new THREE.Vector3();
-	bowlBox.getSize(bowlSize);
-	bowlBox.getCenter(bowlCenter);
-	const bowlFit = 2.85 / (Math.max(bowlSize.x, bowlSize.y, bowlSize.z) || 1);
-	bowl.position.set(-bowlCenter.x, -bowlBox.min.y, -bowlCenter.z);
-	const bowlHolder = new THREE.Group();
-	bowlHolder.add(bowl);
-	bowlHolder.scale.setScalar(bowlFit);
-	cazGroup.add(bowlHolder);
 	cazGroup.position.set(5.2, -0.46, 0);
 	const cazShadow = F.contactShadow(mats, 3.6, 3.2);
 	cazShadow.position.set(5.2, -0.47, 0);
 	scene.add(cazShadow, cazGroup);
+	const mountBowl = (src) => {
+		if (!src) return;
+		const bowl = src.clone(true);
+		bowl.updateMatrixWorld(true);
+		const bowlBox = new THREE.Box3().setFromObject(bowl);
+		const bowlSize = new THREE.Vector3();
+		const bowlCenter = new THREE.Vector3();
+		bowlBox.getSize(bowlSize);
+		bowlBox.getCenter(bowlCenter);
+		const bowlFit = 2.85 / (Math.max(bowlSize.x, bowlSize.y, bowlSize.z) || 1);
+		bowl.position.set(-bowlCenter.x, -bowlBox.min.y, -bowlCenter.z);
+		const bowlHolder = new THREE.Group();
+		bowlHolder.add(bowl);
+		bowlHolder.scale.setScalar(bowlFit);
+		shadows(bowlHolder);
+		cazGroup.add(bowlHolder);
+	};
+	if (kit.bowlModel) mountBowl(kit.bowlModel);
+	else kit.bowlModelPromise?.then(mountBowl);
 
 	// Miettes tombées de la tranche sur l'ardoise (apparaissent à l'impact).
 	const bits = F.crumbs(mats, kit.mobile ? 22 : 34);

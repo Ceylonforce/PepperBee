@@ -1038,6 +1038,10 @@ mark {
 .s-build__view {
   z-index: 1;
 }
+.s-build__view .gl-fallback {
+  width: min(42%, 220px);
+  opacity: .9;
+}
 .s-build__intro {
   position: relative;
   z-index: 2;
@@ -2591,7 +2595,7 @@ mark {
   }
   .s-hero__stamp {
     top: auto;
-    bottom: clamp(134px, 20vh, 186px);
+    bottom: clamp(174px, 25vh, 228px);
     right: var(--gutter);
     width: clamp(74px, 20vw, 88px);
   }

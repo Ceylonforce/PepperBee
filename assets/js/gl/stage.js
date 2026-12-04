@@ -45,12 +45,15 @@ export async function createStage(state, data) {
 	pmrem.dispose();
 
 	const gltfLoader = new GLTFLoader();
-	const [mats, heroGltf, bowlGltf] = await Promise.all([
+	const bowlPromise = gltfLoader.loadAsync('./assets/models/model.glb').then((g) => g.scene).catch((e) => {
+		console.warn('[PepperBee] Secondary 3D model unavailable:', e);
+		return null;
+	});
+	const [mats, heroGltf] = await Promise.all([
 		createMaterials(data),
 		gltfLoader.loadAsync('./assets/models/burger.glb'),
-		gltfLoader.loadAsync('./assets/models/model.glb'),
 	]);
-	const kit = { renderer, env, mats, mobile, heroModel: heroGltf.scene, bowlModel: bowlGltf.scene };
+	const kit = { renderer, env, mats, mobile, heroModel: heroGltf.scene, bowlModelPromise: bowlPromise };
 
 	const factories = { hero: S.hero, build: S.build, drinks: S.drinks, rain: S.rain };
 	const views = [];

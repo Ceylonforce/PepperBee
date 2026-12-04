@@ -826,6 +826,7 @@ mark { background: none; color: inherit; }
 	gap: clamp(20px, 4.5vh, 52px);
 }
 .s-build__view { z-index: 1; }
+.s-build__view .gl-fallback { width: min(42%, 220px); opacity: .9; }
 .s-build__intro { position: relative; z-index: 2; max-width: min(68vw, 960px); }
 .s-build__kicker { color: var(--jaune); margin-bottom: 14px; }
 .s-build__title { font-size: clamp(36px, min(5.4vw, 8.8vh), 92px); }
@@ -1917,7 +1918,7 @@ mark { background: none; color: inherit; }
 	}
 	.s-hero__stamp {
 		top: auto;
-		bottom: clamp(134px, 20vh, 186px);
+		bottom: clamp(174px, 25vh, 228px);
 		right: var(--gutter);
 		width: clamp(74px, 20vw, 88px);
 	}
