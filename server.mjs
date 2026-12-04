@@ -84,15 +84,29 @@ const server = useHttps
   ? createHttpsServer(getHttpsOptions(), handler)
   : createHttpServer(handler);
 
-server.listen(port, host, () => {
-  console.log(`PepperBee preview at ${protocol}://${host === '0.0.0.0' ? '127.0.0.1' : host}:${port}`);
-  if (host === '0.0.0.0') {
-    for (const group of Object.values(networkInterfaces())) {
-      for (const iface of group || []) {
-        if (iface.family === 'IPv4' && !iface.internal) {
-          console.log(`Network:            ${protocol}://${iface.address}:${port}`);
+const listen = (currentPort, attemptsLeft = 10) => {
+  server.once('error', (error) => {
+    if (error.code === 'EADDRINUSE' && attemptsLeft > 0) {
+      const nextPort = currentPort + 1;
+      console.log(`Port ${currentPort} is busy; trying ${nextPort}...`);
+      listen(nextPort, attemptsLeft - 1);
+      return;
+    }
+    throw error;
+  });
+
+  server.listen(currentPort, host, () => {
+    console.log(`PepperBee preview at ${protocol}://${host === '0.0.0.0' ? '127.0.0.1' : host}:${currentPort}`);
+    if (host === '0.0.0.0') {
+      for (const group of Object.values(networkInterfaces())) {
+        for (const iface of group || []) {
+          if (iface.family === 'IPv4' && !iface.internal) {
+            console.log(`Network:            ${protocol}://${iface.address}:${currentPort}`);
+          }
         }
       }
     }
-  }
-});
+  });
+};
+
+listen(port);
