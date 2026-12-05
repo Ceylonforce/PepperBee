@@ -1382,10 +1382,14 @@ mark {
   position: absolute;
   inset: 0;
 }
+.duo__photo {
+  display: grid;
+  place-items: center;
+}
 .duo__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
 }
 .duo__illu {
   overflow: hidden;
@@ -1444,7 +1448,7 @@ mark {
 }
 .pola img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1170 / 893;
   object-fit: cover;
 }
 .pola figcaption {
@@ -2898,6 +2902,10 @@ mark {
     aspect-ratio: 4 / 5;
     border-radius: 22px;
     box-shadow: 0 24px 50px -28px rgba(66, 20, 4, .32);
+  }
+  .duo__photo img {
+    width: 96%;
+    height: 96%;
   }
   .duo__illu-in img {
     width: 96%;
