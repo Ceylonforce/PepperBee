@@ -49,11 +49,30 @@ export async function createStage(state, data) {
 		console.warn('[PepperBee] Secondary 3D model unavailable:', e);
 		return null;
 	});
+	const rainModelFiles = [
+		'6ad7234c-e337-47b9-be66-5ebabe69e9b2.glb',
+		'blt_sandwich.glb',
+		'cc0_-_hot_dog.glb',
+		'coffee_cup.glb',
+		'shake.glb',
+	];
+	let rainModelsPromise;
+	const loadRainModels = () => {
+		if (!rainModelsPromise) {
+			rainModelsPromise = Promise.all(
+				rainModelFiles.map((file) => gltfLoader.loadAsync(`./assets/models/${file}`).then((g) => g.scene))
+			).catch((e) => {
+				rainModelsPromise = null;
+				throw e;
+			});
+		}
+		return rainModelsPromise;
+	};
 	const [mats, heroGltf] = await Promise.all([
 		createMaterials(data),
 		gltfLoader.loadAsync('./assets/models/burger.glb'),
 	]);
-	const kit = { renderer, env, mats, mobile, heroModel: heroGltf.scene, bowlModelPromise: bowlPromise };
+	const kit = { renderer, env, mats, mobile, heroModel: heroGltf.scene, bowlModelPromise: bowlPromise, loadRainModels };
 
 	const factories = { hero: S.hero, build: S.build, drinks: S.drinks, rain: S.rain };
 	const views = [];

@@ -571,7 +571,7 @@ export function drinks(kit, state) {
 }
 
 /* ===========================================================================
-   RAIN — pluie de pinchos qui s'empilent (et qu'on peut bousculer)
+   RAIN — pluie de gourmandises qui s'empilent (et qu'on peut bousculer)
    ======================================================================== */
 export function rain(kit, state) {
 	const { mats } = kit;
@@ -592,7 +592,7 @@ export function rain(kit, state) {
 		() => D.pinchoChalutier(mats, { seed: 63 }).group,
 		() => D.pinchoPecheur(mats, { seed: 64, lite: true }).group,
 	];
-	const protos = makers.map((m) => m());
+	let protos = makers.map((m) => m());
 	// Les modèles restent dans la scène, hors champ : leurs shaders sont compilés au préchauffage.
 	protos.forEach((p, i) => {
 		p.position.set(i * 3, -200, 0);
@@ -662,51 +662,91 @@ export function rain(kit, state) {
 		}
 	};
 
-	let sensorsBound = false;
+	const orientationApi = globalThis.DeviceOrientationEvent;
+	const motionApi = globalThis.DeviceMotionEvent;
+	const supportsOrientation = typeof orientationApi === 'function' || 'ondeviceorientation' in window;
+	const supportsMotion = typeof motionApi === 'function' || 'ondevicemotion' in window;
+	const orientationNeedsPermission = typeof orientationApi?.requestPermission === 'function';
+	const motionNeedsPermission = typeof motionApi?.requestPermission === 'function';
+	let orientationBound = false;
+	let motionBound = false;
+	let permissionRequestPending = false;
 	const hintEl = document.querySelector('[data-rain-hint]');
-	const attachSensors = () => {
-		if (sensorsBound) return;
-		sensorsBound = true;
-		window.addEventListener('deviceorientation', onOrientation, { passive: true });
-		window.addEventListener('devicemotion', onMotion, { passive: true });
-		if (mobile && hintEl) hintEl.textContent = 'Psst… tilt, shake, or tap the skewers.';
+	const setSensorHint = (message) => {
+		if (mobile && hintEl) hintEl.textContent = message;
 	};
-	const needsPermission =
-		typeof DeviceOrientationEvent?.requestPermission === 'function' ||
-		typeof DeviceMotionEvent?.requestPermission === 'function';
+	const attachSensors = ({ orientation = false, motion = false } = {}) => {
+		if (orientation && supportsOrientation && !orientationBound) {
+			window.addEventListener('deviceorientation', onOrientation, { passive: true });
+			orientationBound = true;
+		}
+		if (motion && supportsMotion && !motionBound) {
+			window.addEventListener('devicemotion', onMotion, { passive: true });
+			motionBound = true;
+		}
+		if (orientationBound && motionBound) setSensorHint('Psst… tilt, shake, or tap the snacks.');
+		else if (orientationBound) setSensorHint('Psst… tilt or tap the snacks.');
+		else if (motionBound) setSensorHint('Psst… shake or tap the snacks.');
+	};
+	const permissionRequests = [];
+	if (orientationNeedsPermission) permissionRequests.push({ name: 'orientation', api: orientationApi });
+	if (motionNeedsPermission) permissionRequests.push({ name: 'motion', api: motionApi });
 	if (!window.isSecureContext) {
 		console.warn('[PepperBee] Motion/orientation sensors require HTTPS (secure context) on mobile.');
-	} else if (needsPermission) {
-		if (mobile && hintEl) hintEl.textContent = 'Psst… tap anywhere to enable tilt & shake.';
+		setSensorHint('Psst… tilt needs HTTPS; tap the snacks instead.');
+	} else if (!supportsOrientation && !supportsMotion) {
+		console.info('[PepperBee] Device motion is unavailable in this browser.');
+		setSensorHint('Psst… tilt is unavailable here; tap the snacks instead.');
+	} else if (permissionRequests.length) {
+		attachSensors({
+			orientation: supportsOrientation && !orientationNeedsPermission,
+			motion: supportsMotion && !motionNeedsPermission,
+		});
+		setSensorHint('Psst… tap anywhere to enable tilt & shake.');
 		const requestOnGesture = async () => {
-			try {
-				const reqs = [];
-				if (typeof DeviceOrientationEvent?.requestPermission === 'function') {
-					reqs.push(DeviceOrientationEvent.requestPermission());
+			if (permissionRequestPending) return;
+			permissionRequestPending = true;
+			const results = await Promise.allSettled(permissionRequests.map(({ api }) => {
+				try {
+					return Promise.resolve(api.requestPermission());
+				} catch (error) {
+					return Promise.reject(error);
 				}
-				if (typeof DeviceMotionEvent?.requestPermission === 'function') {
-					reqs.push(DeviceMotionEvent.requestPermission());
+			}));
+			results.forEach((result, index) => {
+				if (result.status === 'rejected') {
+					console.warn(`[PepperBee] Device ${permissionRequests[index].name} permission request failed:`, result.reason);
+				} else if (result.value !== 'granted') {
+					console.info(`[PepperBee] Device ${permissionRequests[index].name} permission was not granted.`);
 				}
-				const results = await Promise.allSettled(reqs);
-				if (results.some((r) => r.status === 'fulfilled' && r.value === 'granted')) {
-					attachSensors();
-				}
-			} catch {
-				// Ignore denied or non-gesture errors; retry on next gesture if needed.
-			}
-			if (sensorsBound) {
-				window.removeEventListener('touchend', requestOnGesture);
+			});
+			let resultIndex = 0;
+			const orientationResult = orientationNeedsPermission ? results[resultIndex++] : null;
+			const motionResult = motionNeedsPermission ? results[resultIndex] : null;
+			const orientationGranted = supportsOrientation &&
+				(!orientationNeedsPermission || (orientationResult?.status === 'fulfilled' && orientationResult.value === 'granted'));
+			const motionGranted = supportsMotion &&
+				(!motionNeedsPermission || (motionResult?.status === 'fulfilled' && motionResult.value === 'granted'));
+			attachSensors({ orientation: orientationGranted, motion: motionGranted });
+			if ((!orientationNeedsPermission || orientationGranted) && (!motionNeedsPermission || motionGranted)) {
 				window.removeEventListener('click', requestOnGesture);
+			} else if (orientationGranted || motionGranted) {
+				setSensorHint(orientationGranted ? 'Psst… tilt is on; allow motion access for shake.' : 'Psst… shake is on; allow orientation access for tilt.');
+			} else {
+				const deniedSensors = [
+					orientationNeedsPermission && !orientationGranted ? 'orientation' : null,
+					motionNeedsPermission && !motionGranted ? 'motion' : null,
+				].filter(Boolean);
+				setSensorHint(`Psst… allow ${deniedSensors.join(' and ')} access in browser settings, or tap the snacks.`);
 			}
+			permissionRequestPending = false;
 		};
-		window.addEventListener('touchend', requestOnGesture, { passive: true });
-		window.addEventListener('click', requestOnGesture, { passive: true });
+		window.addEventListener('click', requestOnGesture);
 	} else {
-		attachSensors();
+		attachSensors({ orientation: supportsOrientation, motion: supportsMotion });
 	}
 
-	// Tous les pinchos sont créés d'avance (pendant le loader) : la pluie ne fait
-	// que les activer. Cloner en plein scroll coûtait jusqu'à ~190 ms.
+	// Le pool est précréé pour éviter de cloner les modèles à chaque apparition.
 	const pool = Array.from({ length: N }, (_, i) => {
 		const g = protos[i % protos.length].clone();
 		g.scale.setScalar(mobile ? 0.6 : 0.64);
@@ -718,6 +758,44 @@ export function rain(kit, state) {
 		scene.add(inner);
 		return inner;
 	});
+	let modelLoadStarted = false;
+	const requestModelUpgrade = () => {
+		if (modelLoadStarted || !kit.loadRainModels) return;
+		modelLoadStarted = true;
+		kit.loadRainModels().then((models) => {
+			if (models.length !== 5) throw new Error(`Expected 5 replacement food models; received ${models.length}.`);
+			const replacements = models.map((source) => {
+				const model = source.clone(true);
+				model.updateMatrixWorld(true);
+				const bounds = new THREE.Box3().setFromObject(model);
+				const size = bounds.getSize(new THREE.Vector3());
+				const maxDimension = Math.max(size.x, size.y, size.z);
+				if (!Number.isFinite(maxDimension) || maxDimension <= 0) {
+					throw new Error('A replacement food model has no measurable dimensions.');
+				}
+				model.position.sub(bounds.getCenter(new THREE.Vector3()));
+				model.scale.setScalar(2.3 / maxDimension);
+				shadows(model);
+				return model;
+			});
+			for (const [i, inner] of pool.entries()) {
+				inner.clear();
+				const model = replacements[i % replacements.length].clone(true);
+				model.scale.multiplyScalar(mobile ? 0.6 : 0.64);
+				if (split && i % 2) model.traverse((o) => o.layers.set(1));
+				inner.add(model);
+				inner.visible = false;
+				inner.position.set(0, -0.3, 0);
+				inner.rotation.set(0, 0, 0);
+			}
+			protos.forEach((p) => scene.remove(p));
+			protos = replacements;
+			bodies.length = 0;
+			spawnClock = 0;
+		}).catch((e) => {
+			console.warn('[PepperBee] Replacement food models unavailable; keeping the existing scene models:', e);
+		});
+	};
 	let warming = false;
 
 	function spawn() {
@@ -742,7 +820,7 @@ export function rain(kit, state) {
 		scene,
 		camera,
 		split,
-		/** Préchauffage : tous les pinchos dans le champ, pour un rendu qui envoie leurs données au GPU. */
+		/** Préchauffage : tous les modèles dans le champ pour envoyer leurs données au GPU. */
 		warm(on) {
 			warming = on;
 			pool.forEach((o, i) => {
@@ -763,6 +841,7 @@ export function rain(kit, state) {
 		},
 		update(dt, t, w, h) {
 			dt = Math.min(dt, 1 / 30);
+			if (state.rain.active) requestModelUpgrade();
 			camera.aspect = w / h;
 			camera.updateProjectionMatrix();
 			if (warming) return;
@@ -842,7 +921,7 @@ export function rain(kit, state) {
 				b.o.rotation.x += b.w.x * dt;
 				b.o.rotation.y += b.w.y * dt;
 				b.o.rotation.z += b.w.z * dt;
-				// Rotation toujours amortie et plafonnée : un pincho calé sur un autre ne tourne
+				// Rotation toujours amortie et plafonnée : un modèle calé sur un autre ne tourne
 				// plus indéfiniment (les micro-collisions relançaient sa rotation).
 				b.w.multiplyScalar(Math.exp(-dt * 0.9));
 				if (b.w.lengthSq() > 81) b.w.setLength(9);
