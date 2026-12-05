@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" class="no-js">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<script>document.documentElement.classList.replace('no-js', 'js');</script>
+	<title>Happy Customers | PepperBee</title>
+	<meta name="description" content="Preview your PepperBee happy moments in an illustrated style.">
+	<meta name="theme-color" content="#EA4D00">
+	<link rel="icon" type="image/png" sizes="32x32" href="./assets/img/favicon/favicon-32.png">
+	<link rel="stylesheet" href="./assets/css/main.css">
+</head>
+
+<body>
+	<a class="skip" href="#content">Skip to content</a>
+	<header class="topbar">
+		<a class="topbar__logo" href="./index.html#top" aria-label="PepperBee home">
+			<img src="./assets/img/logo/pepperbee-logo.png" alt="PepperBee" width="1024" height="1024">
+		</a>
+		<nav class="topbar__nav" aria-label="Main navigation">
+			<a href="./menu.html">Menu</a>
+			<a href="./happy-customers.html" aria-current="page" aria-label="Happy Customers">
+				<span class="topbar__nav-prefix">Happy </span><span class="topbar__nav-full">Customers</span>
+			</a>
+		</nav>
+		<a class="topbar__link" href="./index.html#visit">
+			<span>Visit Us</span>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4"
+					stroke-linecap="round" stroke-linejoin="round" />
+			</svg>
+		</a>
+	</header>
+	<main id="content">
+		<section class="s-moments" id="moments" aria-labelledby="moments-title">
+			<header class="s-moments__head">
+				<p class="s-moments__kicker">Good times look good on you</p>
+				<h1 id="moments-title">Happy Customers,<br>happy moments.</h1>
+				<p>Choose a photo or clip to make a local preview in our illustrated style.</p>
+			</header>
+			<div class="s-moments__notice" role="note">
+				<strong>Preview only:</strong> uploads stay in this browser and are not sent to PepperBee or shown to
+				other visitors. This local art effect is an illustration-style approximation, not AI conversion.
+				Public sharing and genuine AI conversion need a connected backend.
+			</div>
+			<form class="moment-form" data-moment-form>
+				<label class="moment-form__drop">
+					<span class="moment-form__icon" aria-hidden="true">+</span>
+					<span class="moment-form__label">Choose photos or video clips</span>
+					<span class="moment-form__hint">Up to 4 files · 20 MB each</span>
+					<input type="file"
+						accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime"
+						multiple data-moment-files>
+				</label>
+				<p class="moment-form__selection" data-moment-selection>No files selected yet.</p>
+				<button class="moment-form__submit" type="submit" data-moment-submit disabled>
+					Create my preview
+				</button>
+				<p class="moment-form__status" data-moment-status role="status" aria-live="polite"></p>
+				<p class="moment-form__error" data-moment-error role="alert"></p>
+			</form>
+			<div class="moment-gallery" data-moment-gallery aria-live="polite"></div>
+			<p class="s-menu__back"><a href="./index.html">Back to PepperBee</a></p>
+		</section>
+	</main>
+	<script type="module">
+		import { initCommunity } from './assets/js/modules/community.js';
+		initCommunity();
+	</script>
+</body>
+
+</html>

@@ -9,6 +9,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
 const assets = resolve(root, 'assets') + sep;
+const pages = new Map([
+  ['/menu.html', 'menu.html'],
+  ['/happy-customers.html', 'happy-customers.html'],
+]);
 const port = Number(process.env.PORT || 4174);
 const host = process.env.HOST || '0.0.0.0';
 const useHttps = process.env.HTTPS === '1' || process.argv.includes('--https');
@@ -39,8 +43,13 @@ const handler = async (request, response) => {
     return;
   }
   const entry = pathname === '/' || pathname === '/index.html';
-  const file = entry ? resolve(root, 'index.html') : resolve(root, '.' + pathname);
-  if (!entry && !file.startsWith(assets)) {
+  const page = pages.get(pathname);
+  const file = entry
+    ? resolve(root, 'index.html')
+    : page
+      ? resolve(root, page)
+      : resolve(root, '.' + pathname);
+  if (!entry && !page && !file.startsWith(assets)) {
     response.writeHead(404).end();
     return;
   }

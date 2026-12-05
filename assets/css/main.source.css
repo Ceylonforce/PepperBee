@@ -463,6 +463,7 @@ mark { background: none; color: inherit; }
 .topbar__logo {
 	@apply block;
 	width: clamp(54px, 5vw, 68px);
+	flex: none;
 }
 .topbar__logo svg,
 .topbar__logo img { width: 100%; height: auto; }
@@ -510,6 +511,27 @@ mark { background: none; color: inherit; }
 	box-shadow: 0 14px 30px -10px rgba(66, 20, 4, .46), 0 0 0 1.5px rgba(140, 35, 0, .18);
 }
 .topbar__link svg { width: 16px; height: 16px; }
+.topbar__nav {
+	display: flex;
+	align-items: center;
+	gap: clamp(12px, 2vw, 26px);
+	padding: 11px 20px;
+	border: 1px solid rgba(140, 35, 0, .12);
+	border-radius: 999px;
+	background: rgba(255, 244, 223, .88);
+	box-shadow: 0 10px 24px -10px rgba(66, 20, 4, .24);
+	backdrop-filter: blur(12px);
+}
+.topbar__nav a {
+	color: var(--ink);
+	font: 800 12px/1 var(--f-title);
+	font-stretch: 125%;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition: color .2s ease;
+}
+.topbar__nav a:hover, .topbar__nav a[aria-current="page"] { color: var(--orange-rouge); }
 
 /* ==========================================================================
    01 — Hero
@@ -1005,6 +1027,187 @@ mark { background: none; color: inherit; }
 .no-js .s-gallery__pin, .reduced .s-gallery__pin { height: auto; overflow-x: auto; }
 
 /* ==========================================================================
+   Menu and happy-moment preview
+   ========================================================================== */
+.s-menu {
+	padding: clamp(76px, 10vw, 144px) var(--gutter);
+	background: var(--creme-fond);
+	color: var(--ink);
+}
+.s-menu__head {
+	max-width: 860px;
+	margin: 0 auto clamp(34px, 5vw, 68px);
+	text-align: center;
+}
+.s-menu__kicker, .s-moments__kicker {
+	margin-bottom: 12px;
+	color: var(--orange-rouge);
+	font: 800 13px/1.1 var(--f-title);
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+.s-menu__head h1, .s-menu__head h2, .s-moments__head h1, .s-moments__head h2 {
+	font: 800 clamp(38px, 6vw, 82px)/.92 var(--f-title);
+	letter-spacing: -.035em;
+	text-transform: uppercase;
+}
+.s-menu__note {
+	display: inline-block;
+	margin-top: 20px;
+	padding: 10px 16px;
+	border: 1px solid rgba(140, 35, 0, .22);
+	border-radius: 999px;
+	background: var(--creme);
+	font-size: 14px;
+}
+.s-menu__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+	gap: clamp(16px, 2.4vw, 30px);
+	max-width: 1380px;
+	margin-inline: auto;
+}
+.menu-card {
+	overflow: hidden;
+	border-radius: var(--radius);
+	background: var(--creme);
+	box-shadow: 0 18px 34px -24px rgba(66, 20, 4, .45);
+}
+.menu-card > img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+.menu-card__body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 18px;
+	padding: 18px;
+}
+.menu-card__body h2, .menu-card__body h3 {
+	margin-bottom: 6px;
+	font: 800 clamp(20px, 1.7vw, 26px)/1 var(--f-title);
+	text-transform: uppercase;
+}
+.menu-card__body p { color: var(--bleu); line-height: 1.45; }
+.menu-card__price {
+	padding: 9px 13px;
+	border-radius: 999px;
+	background: var(--rouge);
+	color: var(--creme);
+	font: 800 14px/1 var(--f-title);
+	white-space: nowrap;
+}
+.s-menu__back {
+	margin-top: clamp(32px, 5vw, 64px);
+	text-align: center;
+}
+.s-menu__back a { color: var(--orange-rouge); font-weight: 700; }
+.s-moments {
+	padding: clamp(76px, 10vw, 144px) var(--gutter);
+	background: var(--creme);
+	color: var(--ink);
+}
+.s-moments__head {
+	max-width: 800px;
+	margin: 0 auto 30px;
+	text-align: center;
+}
+.s-moments__head > p:last-child { margin-top: 16px; color: var(--bleu); }
+.s-moments__notice {
+	max-width: 900px;
+	margin: 0 auto 28px;
+	padding: 16px 20px;
+	border: 1px solid rgba(140, 35, 0, .2);
+	border-radius: var(--radius);
+	background: rgba(251, 209, 104, .2);
+	color: var(--bleu);
+	font-size: 14px;
+	line-height: 1.55;
+}
+.s-moments__notice strong { color: var(--ink); }
+.moment-form {
+	display: grid;
+	gap: 14px;
+	max-width: 900px;
+	margin: 0 auto;
+}
+.moment-form__drop {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 8px;
+	padding: clamp(24px, 5vw, 48px);
+	border: 2px dashed rgba(140, 35, 0, .38);
+	border-radius: var(--radius);
+	background: var(--creme-fond);
+	text-align: center;
+	cursor: pointer;
+	transition: border-color .2s ease, background .2s ease;
+}
+.moment-form__drop:hover, .moment-form__drop:focus-within {
+	border-color: var(--orange-rouge);
+	background: #fff0d4;
+}
+.moment-form__icon {
+	color: var(--orange-rouge);
+	font: 500 44px/1 var(--f-text);
+}
+.moment-form__label {
+	font: 800 clamp(17px, 2vw, 22px)/1.2 var(--f-title);
+	text-transform: uppercase;
+}
+.moment-form__hint, .moment-form__selection { color: var(--bleu); font-size: 14px; }
+.moment-form__drop input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	cursor: pointer;
+}
+.moment-form__submit {
+	justify-self: center;
+	padding: 14px 22px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--rouge);
+	color: var(--creme);
+	font: 800 14px/1 var(--f-title);
+	text-transform: uppercase;
+	cursor: pointer;
+	transition: opacity .2s ease, transform .2s ease;
+}
+.moment-form__submit:hover:not(:disabled) { transform: translateY(-2px); }
+.moment-form__submit:disabled { opacity: .48; cursor: not-allowed; }
+.moment-form__status { min-height: 1.4em; text-align: center; color: var(--bleu); }
+.moment-form__error { color: #a12000; text-align: center; }
+.moment-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 20px;
+	max-width: 1200px;
+	margin: 30px auto 0;
+}
+.moment-card {
+	overflow: hidden;
+	margin: 0;
+	border-radius: var(--radius);
+	background: var(--creme-fond);
+	box-shadow: 0 18px 34px -24px rgba(66, 20, 4, .4);
+}
+.moment-card img, .moment-card video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: contain;
+	background: var(--creme-fond);
+}
+.moment-card figcaption { padding: 12px 14px; font-weight: 700; }
+
+/* ==========================================================================
    06 — Mur des noms
    ========================================================================== */
 .s-names {
@@ -1050,6 +1253,7 @@ mark { background: none; color: inherit; }
 	font: 600 clamp(16px, .6vw + 12px, 22px)/1.2 var(--f-text);
 	text-transform: none;
 	color: var(--creme);
+	text-underline-offset: .16em;
 }
 
 /* ==========================================================================
@@ -1890,6 +2094,11 @@ mark { background: none; color: inherit; }
 		gap: 6px;
 		font-size: 11.5px;
 	}
+	.topbar__nav {
+		gap: 10px;
+		padding: 10px 12px;
+	}
+	.topbar__nav a { font-size: 10px; }
 
 	/* 01 — Hero */
 	.s-hero {
@@ -2289,6 +2498,12 @@ mark { background: none; color: inherit; }
 
 /* Très petits écrans (≤ 390px) */
 @media (max-width: 390px) {
+	.topbar { gap: 5px; }
+	.topbar__logo { width: 42px; }
+	.topbar__nav { gap: 6px; padding: 9px 10px; }
+	.topbar__nav a { font-size: 9px; }
+	.topbar__nav-full { display: none; }
+	.topbar__link { padding: 8px 9px; font-size: 10px; }
 	.s-visit__pictos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 	.s-def__word { font-size: clamp(28px, 8.8vw, 34px); }
 	.hours__row { font-size: clamp(32px, 10vw, 40px); }
