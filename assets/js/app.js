@@ -13,6 +13,7 @@ import { initSections } from 'pepperbee/sections';
 import { initCursor } from 'pepperbee/cursor';
 import { preloadAll } from 'pepperbee/preload';
 import { initMap } from 'pepperbee/vmap';
+import { initMobileNav } from './modules/mobile-nav.js';
 
 const root = document.documentElement;
 const data = JSON.parse(document.getElementById('pepperbee-data')?.textContent || '{}');
@@ -65,6 +66,7 @@ function showGL(gl, late = false) {
 const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
 async function boot() {
+	initMobileNav();
 	initStatus(data);
 
 	const { gsap, ScrollTrigger, SplitText, CustomEase } = window;

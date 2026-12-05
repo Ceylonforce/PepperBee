@@ -18,11 +18,14 @@
 		<a class="topbar__logo" href="./index.html#top" aria-label="PepperBee home">
 			<img src="./assets/img/logo/pepperbee-logo.png" alt="PepperBee" width="1024" height="1024">
 		</a>
-		<nav class="topbar__nav" aria-label="Main navigation">
+		<button class="topbar__menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"
+			aria-label="Open navigation" data-nav-toggle>
+			<span>Menu</span>
+			<span class="topbar__menu-icon" aria-hidden="true"><i></i><i></i></span>
+		</button>
+		<nav class="topbar__nav" id="site-navigation" aria-label="Main navigation">
 			<a href="./menu.html">Menu</a>
-			<a href="./happy-customers.html" aria-current="page" aria-label="Happy Customers">
-				<span class="topbar__nav-prefix">Happy </span><span class="topbar__nav-full">Customers</span>
-			</a>
+			<a href="./happy-customers.html" aria-current="page" aria-label="Happy Customers">Happy Customers</a>
 		</nav>
 		<a class="topbar__link" href="./index.html#visit">
 			<span>Visit Us</span>
@@ -32,6 +35,7 @@
 			</svg>
 		</a>
 	</header>
+	<div class="topbar__backdrop" data-nav-backdrop aria-hidden="true"></div>
 	<main id="content">
 		<section class="s-moments" id="moments" aria-labelledby="moments-title">
 			<header class="s-moments__head">
@@ -65,7 +69,9 @@
 		</section>
 	</main>
 	<script type="module">
+		import { initMobileNav } from './assets/js/modules/mobile-nav.js';
 		import { initCommunity } from './assets/js/modules/community.js';
+		initMobileNav();
 		initCommunity();
 	</script>
 </body>

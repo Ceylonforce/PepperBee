@@ -113,9 +113,14 @@
 		<a class="topbar__logo" href="#top" aria-label="PepperBee — back to top" data-magnetic>
 			<img src="./assets/img/logo/pepperbee-logo.png" alt="PepperBee" width="1024" height="1024" loading="eager"
 				decoding="async"> </a>
-		<nav class="topbar__nav" aria-label="Main navigation">
-					<a href="./menu.html">Menu</a>
-					<a href="./happy-customers.html" aria-label="Happy Customers"><span class="topbar__nav-prefix">Happy </span><span class="topbar__nav-full">Customers</span></a>
+		<button class="topbar__menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"
+			aria-label="Open navigation" data-nav-toggle>
+			<span>Menu</span>
+			<span class="topbar__menu-icon" aria-hidden="true"><i></i><i></i></span>
+		</button>
+		<nav class="topbar__nav" id="site-navigation" aria-label="Main navigation">
+			<a href="./menu.html">Menu</a>
+			<a href="./happy-customers.html" aria-label="Happy Customers">Happy Customers</a>
 		</nav>
 		<a class="topbar__link" href="#visit" data-magnetic data-cursor-text="Hello!">
 			<span>Visit Us</span>
@@ -125,6 +130,7 @@
 			</svg>
 		</a>
 	</header>
+	<div class="topbar__backdrop" data-nav-backdrop aria-hidden="true"></div>
 	<main id="content">
 		<section class="s-hero" id="top" data-section="hero">
 			<div class="s-hero__bg" aria-hidden="true">

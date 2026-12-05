@@ -18,11 +18,14 @@
 		<a class="topbar__logo" href="./index.html#top" aria-label="PepperBee home">
 			<img src="./assets/img/logo/pepperbee-logo.png" alt="PepperBee" width="1024" height="1024">
 		</a>
-		<nav class="topbar__nav" aria-label="Main navigation">
+		<button class="topbar__menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"
+			aria-label="Open navigation" data-nav-toggle>
+			<span>Menu</span>
+			<span class="topbar__menu-icon" aria-hidden="true"><i></i><i></i></span>
+		</button>
+		<nav class="topbar__nav" id="site-navigation" aria-label="Main navigation">
 			<a href="./menu.html" aria-current="page">Menu</a>
-			<a href="./happy-customers.html" aria-label="Happy Customers">
-				<span class="topbar__nav-prefix">Happy </span><span class="topbar__nav-full">Customers</span>
-			</a>
+			<a href="./happy-customers.html" aria-label="Happy Customers">Happy Customers</a>
 		</nav>
 		<a class="topbar__link" href="./index.html#visit">
 			<span>Visit Us</span>
@@ -32,6 +35,7 @@
 			</svg>
 		</a>
 	</header>
+	<div class="topbar__backdrop" data-nav-backdrop aria-hidden="true"></div>
 	<main id="content">
 		<section class="s-menu" id="menu" aria-labelledby="menu-title">
 			<header class="s-menu__head">
@@ -42,6 +46,8 @@
 			<div class="s-menu__grid">
 				<article class="menu-card">
 					<img src="./assets/img/photos/pinchos-crevettes-2-1280.webp"
+						srcset="./assets/img/photos/pinchos-crevettes-2-720.webp 720w, ./assets/img/photos/pinchos-crevettes-2-1280.webp 1280w, ./assets/img/photos/pinchos-crevettes-2-2048.webp 2048w"
+						sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 34vw, (max-width: 1440px) 31vw, 440px"
 						alt="Shrimp skewers with cocktail sauce and crispy onions" loading="lazy" decoding="async">
 					<div class="menu-card__body">
 						<div><h2>The Trawler</h2><p>Shrimp bites, cocktail sauce and crispy onions.</p></div>
@@ -50,6 +56,8 @@
 				</article>
 				<article class="menu-card">
 					<img src="./assets/img/photos/cazuela-chorizo-1280.webp"
+						srcset="./assets/img/photos/cazuela-chorizo-720.webp 720w, ./assets/img/photos/cazuela-chorizo-1280.webp 1280w, ./assets/img/photos/cazuela-chorizo-2048.webp 2048w"
+						sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 34vw, (max-width: 1440px) 31vw, 440px"
 						alt="Skillet with potatoes, chorizo and bell peppers" loading="lazy" decoding="async">
 					<div class="menu-card__body">
 						<div><h2>Cazuela Chorizo</h2><p>Potatoes, chorizo, peppers and house sauce.</p></div>
@@ -58,6 +66,8 @@
 				</article>
 				<article class="menu-card">
 					<img src="./assets/img/photos/cazuela-crevettes-1280.webp"
+						srcset="./assets/img/photos/cazuela-crevettes-720.webp 720w, ./assets/img/photos/cazuela-crevettes-1280.webp 1280w, ./assets/img/photos/cazuela-crevettes-2048.webp 2048w"
+						sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 34vw, (max-width: 1440px) 31vw, 440px"
 						alt="Shrimp bowl with cocktail sauce and crispy onions" loading="lazy" decoding="async">
 					<div class="menu-card__body">
 						<div><h2>The Catch Bowl</h2><p>Shrimp, cocktail sauce and crispy onions.</p></div>
@@ -66,6 +76,8 @@
 				</article>
 				<article class="menu-card">
 					<img src="./assets/img/photos/pinchos-poulet-2-1280.webp"
+						srcset="./assets/img/photos/pinchos-poulet-2-720.webp 720w, ./assets/img/photos/pinchos-poulet-2-1280.webp 1280w, ./assets/img/photos/pinchos-poulet-2-2048.webp 2048w"
+						sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 34vw, (max-width: 1440px) 31vw, 440px"
 						alt="Marinated chicken bites with red onion and chives" loading="lazy" decoding="async">
 					<div class="menu-card__body">
 						<div><h2>The Shepherd</h2><p>Marinated chicken, red onion and fresh chives.</p></div>
@@ -74,6 +86,8 @@
 				</article>
 				<article class="menu-card">
 					<img src="./assets/img/photos/pinchos-raclette-1-1280.webp"
+						srcset="./assets/img/photos/pinchos-raclette-1-720.webp 720w, ./assets/img/photos/pinchos-raclette-1-1280.webp 1280w, ./assets/img/photos/pinchos-raclette-1-2048.webp 2048w"
+						sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 34vw, (max-width: 1440px) 31vw, 440px"
 						alt="Melted raclette bite with gherkin and pearl onion" loading="lazy" decoding="async">
 					<div class="menu-card__body">
 						<div><h2>The Swiss</h2><p>Warm raclette with gherkin and pearl onion.</p></div>
@@ -82,6 +96,8 @@
 				</article>
 				<article class="menu-card">
 					<img src="./assets/img/photos/cazuela-thon-1280.webp"
+						srcset="./assets/img/photos/cazuela-thon-720.webp 720w, ./assets/img/photos/cazuela-thon-1280.webp 1280w, ./assets/img/photos/cazuela-thon-2048.webp 2048w"
+						sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 34vw, (max-width: 1440px) 31vw, 440px"
 						alt="Tuna skillet with creamy mayo and parsley" loading="lazy" decoding="async">
 					<div class="menu-card__body">
 						<div><h2>The Fisher’s Bowl</h2><p>Flaked tuna, creamy mayo and parsley.</p></div>
@@ -90,6 +106,8 @@
 				</article>
 				<article class="menu-card">
 					<img src="./assets/img/photos/def-bowl-1080.webp"
+						srcset="./assets/img/photos/def-bowl-720.webp 720w, ./assets/img/photos/def-bowl-1080.webp 1080w"
+						sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 34vw, (max-width: 1440px) 31vw, 440px"
 						alt="Spiced noodles with fresh green garnish and chili" loading="lazy" decoding="async">
 					<div class="menu-card__body">
 						<div><h2>The Forest Bowl</h2><p>Spiced noodles, fresh greens and a little chili.</p></div>
@@ -98,6 +116,8 @@
 				</article>
 				<article class="menu-card">
 					<img src="./assets/img/photos/def-crispy-1080.webp"
+						srcset="./assets/img/photos/def-crispy-720.webp 720w, ./assets/img/photos/def-crispy-1080.webp 1080w"
+						sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 34vw, (max-width: 1440px) 31vw, 440px"
 						alt="Crispy glazed sesame chicken with red onion and peppers" loading="lazy" decoding="async">
 					<div class="menu-card__body">
 						<div><h2>The Chef</h2><p>Crispy sesame chicken with peppers and red onion.</p></div>
@@ -108,6 +128,10 @@
 			<p class="s-menu__back"><a href="./index.html">Back to PepperBee</a></p>
 		</section>
 	</main>
+	<script type="module">
+		import { initMobileNav } from './assets/js/modules/mobile-nav.js';
+		initMobileNav();
+	</script>
 </body>
 
 </html>
